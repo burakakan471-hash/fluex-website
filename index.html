@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FlueX - Knight Online Bot</title>
+<meta name="claude:search" content="FlueX Knight Online USKO bot. Otomatik avlanma, hedef secimi, saldiri, HP MP potion, loot toplama. Gaming otomasyon araci.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* FlueX — midnight with electric blue pulse */
+  --bg: #06080d;
+  --bg-surface: #0b0e16;
+  --bg-card: #10141f;
+  --bg-hover: #161b2a;
+  --text: #d8dce8;
+  --text-dim: #5a6380;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-glow: rgba(59, 130, 246, 0.35);
+  --green: #22c55e;
+  --green-soft: rgba(34, 197, 94, 0.12);
+  --red: #ef4444;
+  --yellow: #eab308;
+  --border: rgba(255,255,255,0.06);
+  --radius: 12px;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f0f2f7; --bg-surface: #f7f8fb; --bg-card: #ffffff;
+    --bg-hover: #ebedf4; --text: #111827; --text-dim: #6b7280;
+    --accent: #2563eb; --accent-soft: rgba(37,99,235,0.08);
+    --accent-glow: rgba(37,99,235,0.2);
+    --green: #16a34a; --green-soft: rgba(22,163,74,0.08);
+    --border: rgba(0,0,0,0.07);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f0f2f7; --bg-surface: #f7f8fb; --bg-card: #ffffff;
+  --bg-hover: #ebedf4; --text: #111827; --text-dim: #6b7280;
+  --accent: #2563eb; --accent-soft: rgba(37,99,235,0.08);
+  --accent-glow: rgba(37,99,235,0.2);
+  --green: #16a34a; --green-soft: rgba(22,163,74,0.08);
+  --border: rgba(0,0,0,0.07);
+  color-scheme: light;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ─── NAV ─── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(6,8,13,0.85);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .nav { background: rgba(240,242,247,0.85); }
+}
+:root[data-theme="light"] .nav { background: rgba(240,242,247,0.85); }
+
+.nav .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.brand {
+  font-family: var(--font-heading); font-weight: 700; font-size: 22px;
+  letter-spacing: -0.5px; display: flex; align-items: center; gap: 3px;
+}
+.brand .x { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--text-dim); font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--accent); color: #fff;
+  padding: 8px 20px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.nav-cta:hover { filter: brightness(1.1); text-decoration: none; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  padding: 100px 0 80px;
+  text-align: center;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0.4;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 100px;
+  background: var(--accent-soft);
+  font-size: 13px; font-weight: 500; color: var(--accent);
+  margin-bottom: 28px;
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  text-wrap: balance;
+  margin-bottom: 20px;
+  position: relative;
+}
+.hero h1 .accent { color: var(--accent); }
+.hero-sub {
+  font-size: 17px; color: var(--text-dim);
+  max-width: 480px; margin: 0 auto 40px;
+  line-height: 1.7;
+}
+.hero-btns {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 64px;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 32px; border-radius: 10px;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-fill {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 4px 24px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.btn-fill:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); text-decoration:none; }
+.btn-ghost {
+  background: var(--bg-card); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--accent); background: var(--bg-hover); text-decoration:none; }
+
+/* ─── LIVE TERMINAL ─── */
+.term-wrap {
+  max-width: 620px; margin: 0 auto;
+  position: relative;
+}
+.term-wrap::before {
+  content: '';
+  position: absolute; inset: -1px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent) 0%, transparent 50%, var(--accent) 100%);
+  opacity: 0.15;
+  z-index: 0;
+}
+.term {
+  position: relative; z-index: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.term-top {
+  display: flex; align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+.term-dots { display: flex; gap: 6px; }
+.term-dots i {
+  width: 10px; height: 10px; border-radius: 50%; display: block;
+}
+.term-dots i:nth-child(1) { background: #ef4444; }
+.term-dots i:nth-child(2) { background: #eab308; }
+.term-dots i:nth-child(3) { background: #22c55e; }
+.term-title {
+  margin-left: auto;
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+}
+.term-body {
+  padding: 20px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 2;
+}
+.term-body .g { color: var(--green); }
+.term-body .b { color: var(--accent); }
+.term-body .d { color: var(--text-dim); }
+.term-body .y { color: var(--yellow); }
+.term-body .r { color: var(--red); }
+
+/* ─── STATS BAR ─── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 80px 0;
+}
+.stat {
+  background: var(--bg-card);
+  padding: 28px 20px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-heading);
+  font-size: 32px; font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 13px; color: var(--text-dim); margin-top: 4px;
+}
+
+/* ─── FEATURES ─── */
+.features { padding: 40px 0 80px; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 12px;
+}
+.section-label::before {
+  content: ''; width: 20px; height: 1px; background: var(--accent);
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 700; letter-spacing: -1px;
+  margin-bottom: 48px;
+  text-wrap: balance;
+}
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.feat {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feat:hover {
+  border-color: rgba(59,130,246,0.3);
+  transform: translateY(-2px);
+}
+.feat-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+.feat-icon.blue { background: var(--accent-soft); }
+.feat-icon.green { background: var(--green-soft); }
+.feat-icon.amber { background: rgba(234,179,8,0.1); }
+.feat h3 {
+  font-family: var(--font-heading);
+  font-size: 16px; font-weight: 700;
+  margin-bottom: 8px; letter-spacing: -0.3px;
+}
+.feat p { font-size: 14px; color: var(--text-dim); line-height: 1.65; }
+
+/* ─── HOW IT WORKS ─── */
+.how {
+  padding: 80px 0;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 32px; left: calc(16.66% + 24px); right: calc(16.66% + 24px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  opacity: 0.3;
+}
+.step {
+  text-align: center;
+  position: relative;
+}
+.step-num {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 700; font-size: 18px;
+  position: relative; z-index: 1;
+}
+.step:nth-child(1) .step-num { background: var(--accent); color: #fff; box-shadow: 0 0 20px var(--accent-glow); }
+.step:nth-child(2) .step-num { background: linear-gradient(135deg, var(--accent), #8b5cf6); color: #fff; }
+.step:nth-child(3) .step-num { background: var(--green); color: #fff; box-shadow: 0 0 20px rgba(34,197,94,0.3); }
+.step h3 {
+  font-family: var(--font-heading);
+  font-size: 16px; font-weight: 700;
+  margin-bottom: 6px;
+}
+.step p { font-size: 14px; color: var(--text-dim); max-width: 240px; margin: 0 auto; }
+
+/* ─── PRICING ─── */
+.pricing { padding: 80px 0; }
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.price-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  position: relative;
+}
+.price-card.pop {
+  border-color: var(--accent);
+  box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(59,130,246,0.08);
+}
+.price-card.pop::after {
+  content: 'EN POPULER';
+  position: absolute; top: 0; right: 24px; transform: translateY(-50%);
+  background: var(--accent); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  padding: 4px 14px; border-radius: 6px;
+}
+.price-name {
+  font-family: var(--font-heading);
+  font-size: 15px; font-weight: 500; color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.price-amount {
+  font-family: var(--font-heading);
+  font-size: 44px; font-weight: 700;
+  letter-spacing: -2px;
+  margin-bottom: 4px;
+}
+.price-amount small {
+  font-size: 16px; font-weight: 500; color: var(--text-dim);
+  letter-spacing: 0;
+}
+.price-period { font-size: 13px; color: var(--text-dim); margin-bottom: 28px; }
+.price-list { list-style: none; margin-bottom: 32px; }
+.price-list li {
+  font-size: 14px; padding: 7px 0;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text);
+}
+.price-list li::before {
+  content: ''; width: 18px; height: 18px; flex-shrink: 0;
+  border-radius: 50%; background: var(--green);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center/12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+.price-btn {
+  display: block; width: 100%; text-align: center;
+  padding: 13px; border-radius: 10px;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.price-btn.outline {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border);
+}
+.price-btn.outline:hover { border-color: var(--accent); background: var(--bg-hover); text-decoration:none; }
+.price-btn.solid {
+  background: var(--accent); color: #fff; border: none;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+.price-btn.solid:hover { filter: brightness(1.1); transform: translateY(-1px); text-decoration:none; }
+
+/* ─── FAQ ─── */
+.faq { padding: 80px 0; }
+.faq-list { max-width: 640px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: 20px 0; background: none; border: none;
+  color: var(--text); font-family: var(--font-body);
+  font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.faq-q .arrow {
+  width: 20px; height: 20px; flex-shrink: 0;
+  border-radius: 50%; background: var(--bg-hover);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--text-dim);
+  transition: transform 0.2s, background 0.2s;
+}
+.faq-q[aria-expanded="true"] .arrow { transform: rotate(45deg); background: var(--accent-soft); color: var(--accent); }
+.faq-a {
+  font-size: 14px; color: var(--text-dim); line-height: 1.7;
+  padding-bottom: 20px; display: none;
+}
+.faq-a.open { display: block; }
+
+/* ─── CTA ─── */
+.cta-section {
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 400px;
+  background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none; opacity: 0.2;
+}
+.cta-section h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700; letter-spacing: -1px;
+  margin-bottom: 16px;
+  position: relative;
+}
+.cta-section p {
+  font-size: 16px; color: var(--text-dim);
+  margin-bottom: 32px; position: relative;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+}
+footer .wrap {
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer p { font-size: 13px; color: var(--text-dim); }
+.foot-links { display: flex; gap: 24px; list-style: none; }
+.foot-links a { color: var(--text-dim); font-size: 13px; text-decoration: none; }
+.foot-links a:hover { color: var(--accent); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 40px; }
+  .steps::before { display: none; }
+  .price-grid { grid-template-columns: 1fr; max-width: 360px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 64px 0 48px; }
+  footer .wrap { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 480px) {
+  .stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">Flue<span class="x">X</span></div>
+    <ul class="nav-links">
+      <li><a href="#features">Ozellikler</a></li>
+      <li><a href="#how">Kurulum</a></li>
+      <li><a href="#pricing">Fiyat</a></li>
+      <li><a href="#faq">SSS</a></li>
+    </ul>
+    <a href="#pricing" class="nav-cta">Satin Al</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-badge">USKO Uyumlu &middot; v2.0</div>
+    <h1>Avlanmayi <span class="accent">otomatige</span> al</h1>
+    <p class="hero-sub">Hedef sec, saldir, potion ic, loot topla. Hepsi arka planda, sen AFK.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn btn-fill">Hemen Basla</a>
+      <a href="#features" class="btn btn-ghost">Nasil Calisiyor?</a>
+    </div>
+
+    <div class="term-wrap">
+      <div class="term">
+        <div class="term-top">
+          <div class="term-dots"><i></i><i></i><i></i></div>
+          <span class="term-title">fluex_controller.exe</span>
+        </div>
+        <div class="term-body">
+<span class="b">[fluex]</span> Baglanti: <span class="g">OK</span> <span class="d">PID 12840</span>
+<span class="b">[fluex]</span> <span class="g">DarkWizard</span> <span class="d">Lv.80 &middot; Rogue &middot; Moradon</span>
+<span class="b">[fluex]</span> HP <span class="g">2450/2450</span> &middot; MP <span class="g">1820/1820</span>
+<span class="d">────────────────────────────────────</span>
+<span class="g">&gt;</span> Oto Avla: <span class="g">AKTIF</span>
+<span class="g">&gt;</span> HP Pot: <span class="y">&lt;50%</span> slot 1
+<span class="g">&gt;</span> Loot: <span class="g">AKTIF</span>
+<span class="d">────────────────────────────────────</span>
+<span class="b">[*]</span> Hedef <span class="d">#18442</span> secildi, saldiri basladi
+<span class="y">[!]</span> HP Pot basildi <span class="d">(HP 980/2450)</span>
+<span class="g">[+]</span> Loot: <span class="g">+12,500 Noah</span>
+<span class="b">[*]</span> Hedef <span class="d">#18443</span> secildi, saldiri basladi
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="wrap">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Kesintisiz calisiyor</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">&lt;1s</div>
+      <div class="stat-label">Hedef secim suresi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500ms</div>
+      <div class="stat-label">Potion tepki suresi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">v2640</div>
+      <div class="stat-label">Son USKO uyumu</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-label">Ozellikler</div>
+    <h2 class="section-title">Tek tusluk avlanma, gerisi FlueX'te</h2>
+    <div class="feat-grid">
+
+      <div class="feat">
+        <div class="feat-icon blue">&#9876;</div>
+        <h3>Otomatik Avlanma</h3>
+        <p>Z ile en yakin mobu sec, R ile saldiri. Mob olunce sonrakine gec. Dongusunu ayarla, karisma.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon green">&#10084;</div>
+        <h3>HP / MP Potion</h3>
+        <p>Yuzde esigini belirle, HP veya MP o seviyeye dustugunde otomatik potion bas. Slot secimi sende.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon amber">&#9733;</div>
+        <h3>Otomatik Loot</h3>
+        <p>Mob dustukten sonra yere dusen itemleri otomatik topla. Noah kasarken ellerin bos kalsin.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon blue">&#128269;</div>
+        <h3>Akilli Adres Tarama</h3>
+        <p>Client guncellense bile karakter verilerini imza taramasiyla bulur. Patch sonrasi sifir islem.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon green">&#128737;</div>
+        <h3>Guvenli Baslangic</h3>
+        <p>XIGNCODE3 yukleneden once enjeksiyon. Launcher hook ile temiz, stabil baslangic.</p>
+      </div>
+
+      <div class="feat">
+        <div class="feat-icon amber">&#127468;&#127463;</div>
+        <h3>Turkce Her Sey</h3>
+        <p>Arayuz, loglar, hata mesajlari, ayarlar: tamamen Turkce. Ingilizce karistirmak yok.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-label">Kurulum</div>
+    <h2 class="section-title">3 adim, 2 dakika</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Indir</h3>
+        <p>ZIP'i indir, istedigin klasore cikart. Kurulum yok.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Launcher Ac</h3>
+        <p>FlueX Launcher ile oyunu baslat. DLL otomatik enjekte olur.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Baglan, Avlan</h3>
+        <p>Controller'da "Baglan"a tikla, ayarlari yap, "Oto Avla"ya bas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-label">Fiyatlandirma</div>
+    <h2 class="section-title">Basit, seffaf fiyat</h2>
+    <div class="price-grid">
+
+      <div class="price-card">
+        <div class="price-name">Haftalik</div>
+        <div class="price-amount">$5 <small>USD</small></div>
+        <div class="price-period">7 gunluk tam erisim</div>
+        <ul class="price-list">
+          <li>Oto avlanma</li>
+          <li>HP / MP potion</li>
+          <li>Oto loot</li>
+          <li>Discord destek</li>
+        </ul>
+        <a href="#" class="price-btn outline">Satin Al</a>
+      </div>
+
+      <div class="price-card pop">
+        <div class="price-name">Aylik</div>
+        <div class="price-amount">$15 <small>USD</small></div>
+        <div class="price-period">30 gunluk tam erisim</div>
+        <ul class="price-list">
+          <li>Tum haftalik ozellikler</li>
+          <li>Oncelikli destek</li>
+          <li>Yeni ozellik erken erisim</li>
+          <li>%25 tasarruf</li>
+        </ul>
+        <a href="#" class="price-btn solid">Satin Al</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-label">SSS</div>
+    <h2 class="section-title">Sik sorulan sorular</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Ban riski var mi?</span><span class="arrow">+</span></button>
+        <div class="faq-a">FlueX, XIGNCODE3 yukleneden once enjekte edilir ve oyunun kendi dahili fonksiyonlarini kullanir. Risk tamamen sifir degildir ama minimize edilmistir. Yan hesapla denemenizi oneririz.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Hangi sunucularla uyumlu?</span><span class="arrow">+</span></button>
+        <div class="faq-a">USKO (NTTGame) sunuculariyla tam uyumlu. Client guncellendikce imza taramasiyla gerekli adresler otomatik bulunur.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Oyun guncellendikten sonra calisiyor mu?</span><span class="arrow">+</span></button>
+        <div class="faq-a">Evet. Bot, bellek tarama ve imza eslestirme ile gerekli adresleri kendisi bulur. Buyuk guncellemelerde kisa bir bekleme olabilir.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Odeme yontemleri neler?</span><span class="arrow">+</span></button>
+        <div class="faq-a">Kripto (USDT, BTC) ve Papara/EFT ile odeme kabul ediyoruz. Discord uzerinden iletisime gecebilirsin.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Kac hesapta kullanabilirim?</span><span class="arrow">+</span></button>
+        <div class="faq-a">Her lisans tek bir HWID'ye baglidir. Birden fazla bilgisayar icin ek lisans gerekir.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="wrap">
+    <h2>Avlanmaya basla</h2>
+    <p>Kurup calistirmak 2 dakika. Soru varsa Discord'da yardim ederiz.</p>
+    <a href="#pricing" class="btn btn-fill">Hemen Al</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p>FlueX &copy; 2024-2026</p>
+    <ul class="foot-links">
+      <li><a href="#">Discord</a></li>
+      <li><a href="#">Destek</a></li>
+      <li><a href="#">Kullanim Sartlari</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const a = btn.nextElementSibling;
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', !open);
+    a.classList.toggle('open');
+  });
+});
+</script>
+
+</body>
+</html>
