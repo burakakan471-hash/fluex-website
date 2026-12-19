@@ -461,6 +461,124 @@ body {
   margin-bottom: 32px; position: relative;
 }
 
+/* ─── SERVER STATUS ─── */
+.server-status { padding: 60px 0; }
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.status-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.status-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.status-dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.status-dot.offline { background: var(--red); box-shadow: 0 0 8px var(--red); }
+.status-dot.maintenance { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+.status-info h4 { font-size: 14px; font-weight: 600; }
+.status-info p { font-size: 12px; color: var(--text-dim); }
+
+/* ─── DOWNLOAD + FEATURES STRIP ─── */
+.dl-strip { padding: 60px 0; }
+.dl-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px; flex-wrap: wrap;
+}
+.dl-left h3 {
+  font-family: var(--font-heading);
+  font-size: 22px; font-weight: 700; margin-bottom: 8px;
+}
+.dl-left p { font-size: 14px; color: var(--text-dim); }
+.dl-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+}
+.dl-tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+}
+.dl-right {
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+}
+.dl-ver { font-size: 12px; color: var(--text-dim); }
+
+/* ─── CHANGELOG ─── */
+.changelog { padding: 60px 0; }
+.changelog-list { max-width: 640px; margin: 0 auto; }
+.changelog-entry {
+  border-left: 2px solid var(--accent);
+  padding: 0 0 32px 24px;
+  position: relative;
+}
+.changelog-entry:last-child { padding-bottom: 0; }
+.changelog-entry::before {
+  content: '';
+  position: absolute; left: -6px; top: 4px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent);
+}
+.changelog-date {
+  font-size: 12px; color: var(--text-dim); font-family: var(--font-mono);
+  margin-bottom: 6px;
+}
+.changelog-ver {
+  font-family: var(--font-heading);
+  font-size: 16px; font-weight: 700; margin-bottom: 8px;
+}
+.changelog-items { list-style: none; }
+.changelog-items li {
+  font-size: 13px; color: var(--text-dim); padding: 3px 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.changelog-items li::before {
+  content: '+'; color: var(--green); font-weight: 700; font-family: var(--font-mono);
+}
+
+/* ─── DETAILED FEATURES ─── */
+.detail-features { padding: 80px 0; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.detail-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.detail-card h3 {
+  font-family: var(--font-heading);
+  font-size: 18px; font-weight: 700;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+}
+.detail-card h3 .icon { font-size: 22px; }
+.detail-card p {
+  font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 12px;
+}
+.detail-card ul {
+  list-style: none;
+}
+.detail-card ul li {
+  font-size: 13px; color: var(--text-dim); padding: 4px 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.detail-card ul li::before {
+  content: ''; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+
 /* ─── FOOTER ─── */
 footer {
   border-top: 1px solid var(--border);
@@ -511,6 +629,10 @@ footer p { font-size: 13px; color: var(--text-dim); }
   .steps { grid-template-columns: 1fr; gap: 40px; }
   .steps::before { display: none; }
   .price-grid, .price-grid.four { grid-template-columns: 1fr; max-width: 360px; }
+  .status-grid { grid-template-columns: 1fr; }
+  .dl-box { flex-direction: column; align-items: flex-start; }
+  .dl-right { align-items: flex-start; }
+  .detail-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .hero { padding: 64px 0 48px; }
   footer .wrap { flex-direction: column; gap: 12px; }
@@ -531,7 +653,9 @@ footer p { font-size: 13px; color: var(--text-dim); }
     <div class="brand">Flue<span class="x">X</span></div>
     <ul class="nav-links">
       <li><a href="#features">Özellikler</a></li>
-      <li><a href="#how">Kurulum</a></li>
+      <li><a href="#status">Durum</a></li>
+      <li><a href="#download">İndir</a></li>
+      <li><a href="#changelog">Notlar</a></li>
       <li><a href="#pricing">Fiyat</a></li>
       <li><a href="#faq">SSS</a></li>
     </ul>
@@ -646,6 +770,178 @@ footer p { font-size: 13px; color: var(--text-dim); }
         <div class="feat-icon amber">&#127468;&#127463;</div>
         <h3>Türkçe Her Şey</h3>
         <p>Arayüz, loglar, hata mesajları, ayarlar: tamamen Türkçe. İngilizce karıştırmak yok.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVER STATUS -->
+<section class="server-status" id="status">
+  <div class="wrap">
+    <div class="section-label">Sunucu Durumları</div>
+    <h2 class="section-title">Anlık sistem durumu</h2>
+    <div class="status-grid">
+      <div class="status-card">
+        <div class="status-dot online"></div>
+        <div class="status-info">
+          <h4>Lisans Sunucusu</h4>
+          <p>Çalışıyor &middot; Gecikme: &lt;50ms</p>
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="status-dot online"></div>
+        <div class="status-info">
+          <h4>Güncelleme Sunucusu</h4>
+          <p>Çalışıyor &middot; v1.1.0</p>
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="status-dot online"></div>
+        <div class="status-info">
+          <h4>USKO Uyumluluk</h4>
+          <p>Aktif &middot; Son patch destekleniyor</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD + FEATURES STRIP -->
+<section class="dl-strip" id="download">
+  <div class="wrap">
+    <div class="dl-box">
+      <div class="dl-left">
+        <h3>FlueX v1.1.0</h3>
+        <p>Tek dosya, kurulum gerektirmez. İndir, çalıştır, avlan.</p>
+        <div class="dl-tags">
+          <span class="dl-tag">Oto Avlanma</span>
+          <span class="dl-tag">HP/MP Potion</span>
+          <span class="dl-tag">Oto Loot</span>
+          <span class="dl-tag">Akıllı Tarama</span>
+          <span class="dl-tag">Anti-Crack</span>
+          <span class="dl-tag">Türkçe</span>
+        </div>
+      </div>
+      <div class="dl-right">
+        <a href="https://discord.gg/pvFv2dhaNd" target="_blank" class="btn btn-fill">Discord'dan İndir</a>
+        <span class="dl-ver">Windows 10/11 &middot; 129 MB &middot; .NET dahil</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGELOG -->
+<section class="changelog" id="changelog">
+  <div class="wrap">
+    <div class="section-label">Güncelleme Notları</div>
+    <h2 class="section-title">Son değişiklikler</h2>
+    <div class="changelog-list">
+
+      <div class="changelog-entry">
+        <div class="changelog-date">19 Aralık 2026</div>
+        <div class="changelog-ver">v1.1.0</div>
+        <ul class="changelog-items">
+          <li>Anti-crack korumaları eklendi</li>
+          <li>String şifreleme (AES-256)</li>
+          <li>Çoklu lisans kontrol noktaları</li>
+          <li>Otomatik güncelleme sistemi</li>
+          <li>Performans iyileştirmeleri</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="changelog-date">15 Aralık 2026</div>
+        <div class="changelog-ver">v1.0.0</div>
+        <ul class="changelog-items">
+          <li>İlk sürüm yayınlandı</li>
+          <li>Otomatik avlanma sistemi</li>
+          <li>HP / MP potion otomasyonu</li>
+          <li>Otomatik loot toplama</li>
+          <li>Lisans sistemi entegrasyonu</li>
+          <li>USKO uyumluluk</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DETAILED FEATURES -->
+<section class="detail-features" id="detail-features">
+  <div class="wrap">
+    <div class="section-label">Detaylı Özellikler</div>
+    <h2 class="section-title">Her özellik, derinlemesine</h2>
+    <div class="detail-grid">
+
+      <div class="detail-card">
+        <h3><span class="icon">&#9876;</span> Otomatik Avlanma</h3>
+        <p>FlueX, oyundaki en yakın hedefi otomatik olarak seçer ve saldırı başlatır. Hedef öldüğünde bir sonraki hedefe geçer.</p>
+        <ul>
+          <li>Z tuşu ile en yakın mob seçimi</li>
+          <li>R tuşu ile otomatik saldırı</li>
+          <li>Mob ölünce sonraki hedefe geçiş</li>
+          <li>Saldırı döngüsü ayarlanabilir</li>
+          <li>Paket bazlı saldırı desteği</li>
+          <li>Ölüm algılama ve alarm sistemi</li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <h3><span class="icon">&#10084;</span> HP / MP Potion</h3>
+        <p>Can veya mana belirli bir yüzdenin altına düştüğünde otomatik olarak potion kullanır. Slot ve eşik değeri tamamen ayarlanabilir.</p>
+        <ul>
+          <li>HP eşik değeri ayarlanabilir (%)</li>
+          <li>MP eşik değeri ayarlanabilir (%)</li>
+          <li>Potion slotu seçimi (1-8)</li>
+          <li>Tepki süresi: 500ms</li>
+          <li>Kullanım sayacı ve istatistik</li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <h3><span class="icon">&#9733;</span> Otomatik Loot</h3>
+        <p>Mob öldükten sonra yere düşen itemleri otomatik olarak toplar. Noah ve item kasarken müdahale gerektirmez.</p>
+        <ul>
+          <li>Mob öldükten sonra otomatik toplama</li>
+          <li>Bekleme süresi ayarlanabilir</li>
+          <li>Toplanan item sayacı</li>
+          <li>Noah kazanç takibi</li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <h3><span class="icon">&#128269;</span> Akıllı Adres Tarama</h3>
+        <p>Oyun güncellendiğinde bellek adreslerini imza taramasıyla otomatik bulur. Patch sonrası manuel işlem gerekmez.</p>
+        <ul>
+          <li>İmza bazlı bellek tarama</li>
+          <li>Oyun güncellemelerinde otomatik uyum</li>
+          <li>Karakter verileri anlık okunur</li>
+          <li>Sıfır yapılandırma gereksinimi</li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <h3><span class="icon">&#128737;</span> Güvenli Başlangıç</h3>
+        <p>XIGNCODE3 anti-cheat yüklenmeden önce enjeksiyon gerçekleşir. Launcher hook ile temiz ve stabil bir başlangıç sağlanır.</p>
+        <ul>
+          <li>XIGNCODE3 öncesi enjeksiyon</li>
+          <li>Launcher hook sistemi</li>
+          <li>Stabil DLL enjeksiyonu</li>
+          <li>Otomatik bridge bağlantısı</li>
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <h3><span class="icon">&#128736;</span> Koruma Sistemi</h3>
+        <p>FlueX, anti-debug, anti-tamper ve string şifreleme ile korunur. Lisans doğrulaması çalışma sırasında periyodik olarak yapılır.</p>
+        <ul>
+          <li>Anti-debug koruması</li>
+          <li>Dosya bütünlük kontrolü (SHA256)</li>
+          <li>AES-256 string şifreleme</li>
+          <li>Periyodik lisans doğrulama</li>
+          <li>Otomatik güncelleme</li>
+        </ul>
       </div>
 
     </div>
