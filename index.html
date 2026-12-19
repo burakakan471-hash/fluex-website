@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>FlueX - Knight Online Bot</title>
-<meta name="claude:search" content="FlueX Knight Online USKO bot. Otomatik avlanma, hedef secimi, saldiri, HP MP potion, loot toplama. Gaming otomasyon araci.">
+<meta name="claude:search" content="FlueX Knight Online USKO bot. Otomatik avlanma, hedef seçimi, saldırı, HP MP potion, loot toplama. Gaming otomasyon aracı.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -351,7 +351,7 @@ body {
   box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(59,130,246,0.08);
 }
 .price-card.pop::after {
-  content: 'EN POPULER';
+  content: 'EN POPÜLER';
   position: absolute; top: 0; right: 24px; transform: translateY(-50%);
   background: var(--accent); color: #fff;
   font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
@@ -464,9 +464,39 @@ footer p { font-size: 13px; color: var(--text-dim); }
 .foot-links a { color: var(--text-dim); font-size: 13px; text-decoration: none; }
 .foot-links a:hover { color: var(--accent); }
 
+/* ─── FADE-IN ANIMATION ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 0.6s ease-out forwards;
+}
+.fade-in:nth-child(1) { animation-delay: 0s; }
+.fade-in:nth-child(2) { animation-delay: 0.1s; }
+.fade-in:nth-child(3) { animation-delay: 0.2s; }
+.fade-in:nth-child(4) { animation-delay: 0.3s; }
+.fade-in:nth-child(5) { animation-delay: 0.4s; }
+.fade-in:nth-child(6) { animation-delay: 0.5s; }
+
+/* ─── MOBILE MENU ─── */
+.menu-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  width: 32px; height: 32px;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+}
+.menu-toggle span {
+  display: block; width: 20px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: all 0.3s;
+}
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
   .nav-links { display: none; }
+  .menu-toggle { display: flex; }
   .feat-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; gap: 40px; }
   .steps::before { display: none; }
@@ -487,12 +517,15 @@ footer p { font-size: 13px; color: var(--text-dim); }
   <div class="wrap">
     <div class="brand">Flue<span class="x">X</span></div>
     <ul class="nav-links">
-      <li><a href="#features">Ozellikler</a></li>
+      <li><a href="#features">Özellikler</a></li>
       <li><a href="#how">Kurulum</a></li>
       <li><a href="#pricing">Fiyat</a></li>
       <li><a href="#faq">SSS</a></li>
     </ul>
-    <a href="#pricing" class="nav-cta">Satin Al</a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#pricing" class="nav-cta">Satın Al</a>
   </div>
 </nav>
 
@@ -500,11 +533,11 @@ footer p { font-size: 13px; color: var(--text-dim); }
 <section class="hero">
   <div class="wrap">
     <div class="hero-badge">USKO Uyumlu &middot; v2.0</div>
-    <h1>Avlanmayi <span class="accent">otomatige</span> al</h1>
-    <p class="hero-sub">Hedef sec, saldir, potion ic, loot topla. Hepsi arka planda, sen AFK.</p>
+    <h1>Avlanmayı <span class="accent">otomatiğe</span> al</h1>
+    <p class="hero-sub">Hedef seç, saldır, potion iç, loot topla. Hepsi arka planda, sen AFK.</p>
     <div class="hero-btns">
-      <a href="#pricing" class="btn btn-fill">Hemen Basla</a>
-      <a href="#features" class="btn btn-ghost">Nasil Calisiyor?</a>
+      <a href="#pricing" class="btn btn-fill">Hemen Başla</a>
+      <a href="#features" class="btn btn-ghost">Nasıl Çalışıyor?</a>
     </div>
 
     <div class="term-wrap">
@@ -514,7 +547,7 @@ footer p { font-size: 13px; color: var(--text-dim); }
           <span class="term-title">fluex_controller.exe</span>
         </div>
         <div class="term-body">
-<span class="b">[fluex]</span> Baglanti: <span class="g">OK</span> <span class="d">PID 12840</span>
+<span class="b">[fluex]</span> Bağlantı: <span class="g">OK</span> <span class="d">PID 12840</span>
 <span class="b">[fluex]</span> <span class="g">DarkWizard</span> <span class="d">Lv.80 &middot; Rogue &middot; Moradon</span>
 <span class="b">[fluex]</span> HP <span class="g">2450/2450</span> &middot; MP <span class="g">1820/1820</span>
 <span class="d">────────────────────────────────────</span>
@@ -522,10 +555,10 @@ footer p { font-size: 13px; color: var(--text-dim); }
 <span class="g">&gt;</span> HP Pot: <span class="y">&lt;50%</span> slot 1
 <span class="g">&gt;</span> Loot: <span class="g">AKTIF</span>
 <span class="d">────────────────────────────────────</span>
-<span class="b">[*]</span> Hedef <span class="d">#18442</span> secildi, saldiri basladi
-<span class="y">[!]</span> HP Pot basildi <span class="d">(HP 980/2450)</span>
+<span class="b">[*]</span> Hedef <span class="d">#18442</span> seçildi, saldırı başladı
+<span class="y">[!]</span> HP Pot basıldı <span class="d">(HP 980/2450)</span>
 <span class="g">[+]</span> Loot: <span class="g">+12,500 Noah</span>
-<span class="b">[*]</span> Hedef <span class="d">#18443</span> secildi, saldiri basladi
+<span class="b">[*]</span> Hedef <span class="d">#18443</span> seçildi, saldırı başladı
         </div>
       </div>
     </div>
@@ -537,15 +570,15 @@ footer p { font-size: 13px; color: var(--text-dim); }
   <div class="stats">
     <div class="stat">
       <div class="stat-num">24/7</div>
-      <div class="stat-label">Kesintisiz calisiyor</div>
+      <div class="stat-label">Kesintisiz çalışıyor</div>
     </div>
     <div class="stat">
       <div class="stat-num">&lt;1s</div>
-      <div class="stat-label">Hedef secim suresi</div>
+      <div class="stat-label">Hedef seçim süresi</div>
     </div>
     <div class="stat">
       <div class="stat-num">500ms</div>
-      <div class="stat-label">Potion tepki suresi</div>
+      <div class="stat-label">Potion tepki süresi</div>
     </div>
     <div class="stat">
       <div class="stat-num">v2640</div>
@@ -557,44 +590,44 @@ footer p { font-size: 13px; color: var(--text-dim); }
 <!-- FEATURES -->
 <section class="features" id="features">
   <div class="wrap">
-    <div class="section-label">Ozellikler</div>
-    <h2 class="section-title">Tek tusluk avlanma, gerisi FlueX'te</h2>
+    <div class="section-label">Özellikler</div>
+    <h2 class="section-title">Tek tuşluk avlanma, gerisi FlueX'te</h2>
     <div class="feat-grid">
 
-      <div class="feat">
+      <div class="feat fade-in">
         <div class="feat-icon blue">&#9876;</div>
         <h3>Otomatik Avlanma</h3>
-        <p>Z ile en yakin mobu sec, R ile saldiri. Mob olunce sonrakine gec. Dongusunu ayarla, karisma.</p>
+        <p>Z ile en yakın mobu seç, R ile saldırı. Mob ölünce sonrakine geç. Döngüsünü ayarla, karışma.</p>
       </div>
 
-      <div class="feat">
+      <div class="feat fade-in">
         <div class="feat-icon green">&#10084;</div>
         <h3>HP / MP Potion</h3>
-        <p>Yuzde esigini belirle, HP veya MP o seviyeye dustugunde otomatik potion bas. Slot secimi sende.</p>
+        <p>Yüzde eşiğini belirle, HP veya MP o seviyeye düştüğünde otomatik potion bas. Slot seçimi sende.</p>
       </div>
 
-      <div class="feat">
+      <div class="feat fade-in">
         <div class="feat-icon amber">&#9733;</div>
         <h3>Otomatik Loot</h3>
-        <p>Mob dustukten sonra yere dusen itemleri otomatik topla. Noah kasarken ellerin bos kalsin.</p>
+        <p>Mob düştükten sonra yere düşen itemleri otomatik topla. Noah kasarken ellerin boş kalsın.</p>
       </div>
 
-      <div class="feat">
+      <div class="feat fade-in">
         <div class="feat-icon blue">&#128269;</div>
-        <h3>Akilli Adres Tarama</h3>
-        <p>Client guncellense bile karakter verilerini imza taramasiyla bulur. Patch sonrasi sifir islem.</p>
+        <h3>Akıllı Adres Tarama</h3>
+        <p>Client güncellense bile karakter verilerini imza taramasıyla bulur. Patch sonrası sıfır işlem.</p>
       </div>
 
-      <div class="feat">
+      <div class="feat fade-in">
         <div class="feat-icon green">&#128737;</div>
-        <h3>Guvenli Baslangic</h3>
-        <p>XIGNCODE3 yukleneden once enjeksiyon. Launcher hook ile temiz, stabil baslangic.</p>
+        <h3>Güvenli Başlangıç</h3>
+        <p>XIGNCODE3 yüklenmeden önce enjeksiyon. Launcher hook ile temiz, stabil başlangıç.</p>
       </div>
 
-      <div class="feat">
+      <div class="feat fade-in">
         <div class="feat-icon amber">&#127468;&#127463;</div>
-        <h3>Turkce Her Sey</h3>
-        <p>Arayuz, loglar, hata mesajlari, ayarlar: tamamen Turkce. Ingilizce karistirmak yok.</p>
+        <h3>Türkçe Her Şey</h3>
+        <p>Arayüz, loglar, hata mesajları, ayarlar: tamamen Türkçe. İngilizce karıştırmak yok.</p>
       </div>
 
     </div>
@@ -605,22 +638,22 @@ footer p { font-size: 13px; color: var(--text-dim); }
 <section class="how" id="how">
   <div class="wrap">
     <div class="section-label">Kurulum</div>
-    <h2 class="section-title">3 adim, 2 dakika</h2>
+    <h2 class="section-title">3 adım, 2 dakika</h2>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <h3>Indir</h3>
-        <p>ZIP'i indir, istedigin klasore cikart. Kurulum yok.</p>
+        <h3>İndir</h3>
+        <p>ZIP'i indir, istediğin klasöre çıkart. Kurulum yok.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <h3>Launcher Ac</h3>
-        <p>FlueX Launcher ile oyunu baslat. DLL otomatik enjekte olur.</p>
+        <h3>Launcher Aç</h3>
+        <p>FlueX Launcher ile oyunu başlat. DLL otomatik enjekte olur.</p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <h3>Baglan, Avlan</h3>
-        <p>Controller'da "Baglan"a tikla, ayarlari yap, "Oto Avla"ya bas.</p>
+        <h3>Bağlan, Avlan</h3>
+        <p>Controller'da "Bağlan"a tıkla, ayarları yap, "Oto Avla"ya bas.</p>
       </div>
     </div>
   </div>
@@ -629,34 +662,34 @@ footer p { font-size: 13px; color: var(--text-dim); }
 <!-- PRICING -->
 <section class="pricing" id="pricing">
   <div class="wrap">
-    <div class="section-label">Fiyatlandirma</div>
-    <h2 class="section-title">Basit, seffaf fiyat</h2>
+    <div class="section-label">Fiyatlandırma</div>
+    <h2 class="section-title">Basit, şeffaf fiyat</h2>
     <div class="price-grid">
 
       <div class="price-card">
-        <div class="price-name">Haftalik</div>
+        <div class="price-name">Haftalık</div>
         <div class="price-amount">$5 <small>USD</small></div>
-        <div class="price-period">7 gunluk tam erisim</div>
+        <div class="price-period">7 günlük tam erişim</div>
         <ul class="price-list">
           <li>Oto avlanma</li>
           <li>HP / MP potion</li>
           <li>Oto loot</li>
           <li>Discord destek</li>
         </ul>
-        <a href="#" class="price-btn outline">Satin Al</a>
+        <a href="#" class="price-btn outline">Satın Al</a>
       </div>
 
       <div class="price-card pop">
-        <div class="price-name">Aylik</div>
+        <div class="price-name">Aylık</div>
         <div class="price-amount">$15 <small>USD</small></div>
-        <div class="price-period">30 gunluk tam erisim</div>
+        <div class="price-period">30 günlük tam erişim</div>
         <ul class="price-list">
-          <li>Tum haftalik ozellikler</li>
-          <li>Oncelikli destek</li>
-          <li>Yeni ozellik erken erisim</li>
+          <li>Tüm haftalık özellikler</li>
+          <li>Öncelikli destek</li>
+          <li>Yeni özellik erken erişim</li>
           <li>%25 tasarruf</li>
         </ul>
-        <a href="#" class="price-btn solid">Satin Al</a>
+        <a href="#" class="price-btn solid">Satın Al</a>
       </div>
 
     </div>
@@ -667,32 +700,32 @@ footer p { font-size: 13px; color: var(--text-dim); }
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="section-label">SSS</div>
-    <h2 class="section-title">Sik sorulan sorular</h2>
+    <h2 class="section-title">Sık sorulan sorular</h2>
     <div class="faq-list">
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Ban riski var mi?</span><span class="arrow">+</span></button>
-        <div class="faq-a">FlueX, XIGNCODE3 yukleneden once enjekte edilir ve oyunun kendi dahili fonksiyonlarini kullanir. Risk tamamen sifir degildir ama minimize edilmistir. Yan hesapla denemenizi oneririz.</div>
+        <button class="faq-q" aria-expanded="false"><span>Ban riski var mı?</span><span class="arrow">+</span></button>
+        <div class="faq-a">FlueX, XIGNCODE3 yüklenmeden önce enjekte edilir ve oyunun kendi dahili fonksiyonlarını kullanır. Risk tamamen sıfır değildir ama minimize edilmiştir. Yan hesapla denemenizi öneririz.</div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span>Hangi sunucularla uyumlu?</span><span class="arrow">+</span></button>
-        <div class="faq-a">USKO (NTTGame) sunuculariyla tam uyumlu. Client guncellendikce imza taramasiyla gerekli adresler otomatik bulunur.</div>
+        <div class="faq-a">USKO (NTTGame) sunucularıyla tam uyumlu. Client güncellendikçe imza taramasıyla gerekli adresler otomatik bulunur.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Oyun guncellendikten sonra calisiyor mu?</span><span class="arrow">+</span></button>
-        <div class="faq-a">Evet. Bot, bellek tarama ve imza eslestirme ile gerekli adresleri kendisi bulur. Buyuk guncellemelerde kisa bir bekleme olabilir.</div>
+        <button class="faq-q" aria-expanded="false"><span>Oyun güncellendikten sonra çalışıyor mu?</span><span class="arrow">+</span></button>
+        <div class="faq-a">Evet. Bot, bellek tarama ve imza eşleştirme ile gerekli adresleri kendisi bulur. Büyük güncellemelerde kısa bir bekleme olabilir.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Odeme yontemleri neler?</span><span class="arrow">+</span></button>
-        <div class="faq-a">Kripto (USDT, BTC) ve Papara/EFT ile odeme kabul ediyoruz. Discord uzerinden iletisime gecebilirsin.</div>
+        <button class="faq-q" aria-expanded="false"><span>Ödeme yöntemleri neler?</span><span class="arrow">+</span></button>
+        <div class="faq-a">Kripto (USDT, BTC) ve Papara/EFT ile ödeme kabul ediyoruz. Discord üzerinden iletişime geçebilirsin.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Kac hesapta kullanabilirim?</span><span class="arrow">+</span></button>
-        <div class="faq-a">Her lisans tek bir HWID'ye baglidir. Birden fazla bilgisayar icin ek lisans gerekir.</div>
+        <button class="faq-q" aria-expanded="false"><span>Kaç hesapta kullanabilirim?</span><span class="arrow">+</span></button>
+        <div class="faq-a">Her lisans tek bir HWID'ye bağlıdır. Birden fazla bilgisayar için ek lisans gerekir.</div>
       </div>
 
     </div>
@@ -702,8 +735,8 @@ footer p { font-size: 13px; color: var(--text-dim); }
 <!-- CTA -->
 <section class="cta-section">
   <div class="wrap">
-    <h2>Avlanmaya basla</h2>
-    <p>Kurup calistirmak 2 dakika. Soru varsa Discord'da yardim ederiz.</p>
+    <h2>Avlanmaya başla</h2>
+    <p>Kurup çalıştırmak 2 dakika. Soru varsa Discord'da yardım ederiz.</p>
     <a href="#pricing" class="btn btn-fill">Hemen Al</a>
   </div>
 </section>
@@ -715,7 +748,7 @@ footer p { font-size: 13px; color: var(--text-dim); }
     <ul class="foot-links">
       <li><a href="#">Discord</a></li>
       <li><a href="#">Destek</a></li>
-      <li><a href="#">Kullanim Sartlari</a></li>
+      <li><a href="#">Kullanım Şartları</a></li>
     </ul>
   </div>
 </footer>
