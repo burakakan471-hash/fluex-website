@@ -172,6 +172,12 @@ h2 { font:700 clamp(28px,4vw,42px)/1.15 var(--head); letter-spacing:-.02em; max-
 .cta-box h2 { margin:0 auto 12px; }
 .cta-box p { color:var(--muted); margin-bottom:28px; }
 
+/* ── terms ── */
+.terms { max-width:780px; margin:0 auto; list-style:none; counter-reset:t; padding:0; }
+.terms li { counter-increment:t; position:relative; padding:18px 0 18px 44px; border-bottom:1px solid var(--line); color:var(--muted); font-size:15.5px; }
+.terms li::before { content:counter(t); position:absolute; left:0; top:18px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-2); font:700 13px var(--head); }
+.terms b { color:var(--text); font-weight:600; }
+
 /* ── footer ── */
 footer { border-top:1px solid var(--line); padding:36px 0; font-size:14px; color:var(--dim); }
 footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
@@ -491,6 +497,25 @@ footer a:hover { color:var(--text); }
   </div>
 </section>
 
+<section id="sartlar">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Kullanım şartları</div>
+      <h2>Satın almadan önce oku</h2>
+      <p class="sec-sub">FlueX'i satın alarak veya kullanarak aşağıdaki şartları kabul etmiş olursun.</p>
+    </div>
+    <ol class="terms rv">
+      <li><b>Lisans.</b> Lisans kişiseldir, tek bir bilgisayara (HWID) bağlıdır ve devredilemez. Paylaşmak, satmak ya da kiralamak yasaktır; tespit edilirse lisans iptal edilir.</li>
+      <li><b>Risk.</b> Oyun botları Knight Online'ın kullanım kurallarına aykırı olabilir. Hesabına gelebilecek her türlü yaptırım (uyarı, kısıtlama, ban) kullanıcının sorumluluğundadır. FlueX hiçbir garanti vermez.</li>
+      <li><b>İade.</b> Dijital ürün olduğu için ödeme sonrası iade yapılmaz. Satın almadan önce günlük paketle deneyebilirsin.</li>
+      <li><b>Kesinti ve güncelleme.</b> Oyun güncellemeleri botu geçici olarak çalışmaz hâle getirebilir. Bu durumda güncelleme için makul çaba gösteririz, ancak belirli bir süre söz vermeyiz.</li>
+      <li><b>Yasaklı kullanım.</b> Yazılımı kopyalamak, tersine mühendislik yapmak, lisans korumasını aşmaya çalışmak ya da başkalarına dağıtmak yasaktır. İhlalde lisans uyarısız iptal edilir, ücret iade edilmez.</li>
+      <li><b>Veri.</b> Lisans doğrulaması için HWID ve lisans anahtarı sunucumuzda tutulur. Bunun dışında kişisel veri istemeyiz.</li>
+      <li><b>Değişiklik.</b> Bu şartlar güncellenebilir; güncel hâli bu sayfada ve Discord sunucusunda yayınlanır.</li>
+    </ol>
+  </div>
+</section>
+
 <div class="cta">
   <div class="wrap">
     <div class="cta-box rv">
@@ -511,6 +536,7 @@ footer a:hover { color:var(--text); }
       <li><a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener">Discord</a></li>
       <li><a href="#sss">SSS</a></li>
       <li><a href="#fiyat">Fiyat</a></li>
+      <li><a href="#sartlar">Kullanım Şartları</a></li>
     </ul>
     <span>&copy; 2026 FlueX</span>
     <p class="disc">FlueX bağımsız bir yazılımdır; Knight Online ve USKO, ilgili hak sahiplerinin markalarıdır ve bu sitenin bunlarla bir bağlantısı yoktur. Botun kullanımı oyunun kurallarına aykırı olabilir; kullanımdan doğan her risk kullanıcıya aittir.</p>
