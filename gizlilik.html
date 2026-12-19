@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Gizlilik Politikası | FlueX</title>
+<meta name="description" content="FlueX gizlilik politikası: hangi veriler tutulur, neler toplanmaz.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="FlueX">
+<meta property="og:image" content="https://fluex.cc/assets/bot-genel.png">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06080d;
+  --surface: #0b0e16;
+  --card: #10141f;
+  --hover: #161b2a;
+  --text: #d8dce8;
+  --muted: #9aa3bd;
+  --dim: #5f6985;
+  --accent: #3b82f6;
+  --accent-2: #6ca8fa;
+  --accent-soft: rgba(59,130,246,.12);
+  --green: #22c55e;
+  --yellow: #eab308;
+  --line: rgba(255,255,255,.07);
+  --line-2: rgba(255,255,255,.12);
+  --radius: 14px;
+  --head: 'Space Grotesk', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; }
+body { font-family:var(--body); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img { max-width:100%; display:block; }
+a { color:inherit; text-decoration:none; }
+ul { list-style:none; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+:focus-visible { outline:2px solid var(--accent-2); outline-offset:3px; border-radius:6px; }
+
+/* ── nav ── */
+.nav { position:sticky; top:0; z-index:50; background:rgba(6,8,13,.82); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid var(--line); }
+.nav .wrap { display:flex; align-items:center; height:64px; gap:28px; }
+.nav .logo img { height:26px; width:auto; }
+.nav-links { display:flex; gap:26px; margin-left:auto; }
+.nav-links a { font-size:14px; color:var(--muted); transition:color .15s; }
+.nav-links a:hover { color:var(--text); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.icon-btn { color:var(--muted); display:flex; padding:6px; border-radius:8px; transition:color .15s, background .15s; }
+.icon-btn:hover { color:#fff; background:var(--hover); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:10px; font:600 15px var(--body); border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, border-color .15s, box-shadow .15s; }
+.btn:active { transform:translateY(1px); }
+.btn-fill { background:var(--accent); color:#fff; box-shadow:0 6px 24px -8px rgba(59,130,246,.7); }
+.btn-fill:hover { background:#2f73e6; box-shadow:0 8px 30px -8px rgba(59,130,246,.9); }
+.btn-ghost { border-color:var(--line-2); color:var(--text); }
+.btn-ghost:hover { background:var(--hover); border-color:rgba(255,255,255,.2); }
+.btn-sm { padding:8px 16px; font-size:14px; border-radius:8px; }
+.menu-toggle { display:none; background:none; border:0; color:var(--text); padding:8px; cursor:pointer; }
+
+/* ── hero ── */
+.hero { position:relative; padding:84px 0 40px; text-align:center; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:-120px 0 auto 0; height:640px; background:radial-gradient(ellipse 60% 55% at 50% 0%, rgba(59,130,246,.22), transparent 70%); pointer-events:none; }
+.hero::after { content:""; position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size:56px 56px; mask-image:radial-gradient(ellipse 70% 50% at 50% 0%, #000 20%, transparent 75%); -webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 0%, #000 20%, transparent 75%); opacity:.5; pointer-events:none; }
+.hero .wrap { position:relative; z-index:1; }
+.badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border:1px solid var(--line-2); border-radius:999px; font-size:13px; color:var(--muted); background:rgba(255,255,255,.03); }
+.badge i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
+h1 { font:700 clamp(38px,6.4vw,68px)/1.06 var(--head); letter-spacing:-.025em; margin:24px auto 20px; max-width:14em; }
+h1 em { font-style:normal; background:linear-gradient(100deg,var(--accent-2),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead { max-width:36em; margin:0 auto 32px; font-size:clamp(16px,2vw,19px); color:var(--muted); }
+.hero-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.hero-note { margin-top:18px; font-size:13px; color:var(--dim); }
+
+.shot { position:relative; margin:56px auto 0; max-width:960px; border-radius:14px; border:1px solid var(--line-2); background:var(--surface); box-shadow:0 40px 100px -30px rgba(59,130,246,.35), 0 0 0 1px rgba(0,0,0,.5); overflow:hidden; }
+.shot img { width:100%; height:auto; }
+
+/* ── facts strip ── */
+.facts { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); margin-top:56px; }
+.fact { padding:24px 20px; text-align:center; border-right:1px solid var(--line); }
+.fact:last-child { border-right:0; }
+.fact b { display:block; font:700 24px var(--head); color:#fff; }
+.fact span { font-size:13px; color:var(--muted); }
+
+/* ── sections ── */
+section { padding:96px 0; }
+.eyebrow { font:600 13px var(--body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent-2); margin-bottom:12px; }
+h2 { font:700 clamp(28px,4vw,42px)/1.15 var(--head); letter-spacing:-.02em; max-width:18em; }
+.sec-sub { margin-top:14px; max-width:40em; color:var(--muted); font-size:17px; }
+.sec-head { margin-bottom:48px; }
+.center { text-align:center; } .center h2, .center .sec-sub { margin-left:auto; margin-right:auto; }
+
+/* ── features ── */
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; transition:border-color .2s, transform .2s, background .2s; }
+.card:hover { border-color:rgba(59,130,246,.4); background:#121726; transform:translateY(-2px); }
+.card .ic { width:42px; height:42px; border-radius:11px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-2); margin-bottom:18px; }
+.card h3 { font:600 18px var(--head); margin-bottom:8px; color:#fff; }
+.card p { font-size:15px; color:var(--muted); }
+
+/* ── showcase ── */
+.show { background:linear-gradient(180deg,transparent,var(--surface) 12%,var(--surface) 88%,transparent); }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:22px; }
+.tab { background:none; border:1px solid var(--line); color:var(--muted); font:500 14px var(--body); padding:9px 18px; border-radius:999px; cursor:pointer; transition:all .15s; }
+.tab:hover { color:var(--text); border-color:var(--line-2); }
+.tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.show-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:44px; align-items:center; }
+.panel h3 { font:600 26px var(--head); margin-bottom:12px; color:#fff; }
+.panel > p { color:var(--muted); margin-bottom:18px; }
+.ticks li { position:relative; padding-left:26px; margin-bottom:9px; font-size:15px; }
+.ticks li::before { content:""; position:absolute; left:2px; top:.5em; width:10px; height:6px; border-left:2px solid var(--green); border-bottom:2px solid var(--green); transform:rotate(-45deg) translateY(-30%); }
+.panel[hidden] { display:none; }
+.shot-sm { border-radius:12px; border:1px solid var(--line-2); overflow:hidden; box-shadow:0 30px 70px -30px rgba(59,130,246,.3); background:var(--bg); }
+.shot-sm img { width:100%; height:auto; }
+
+.tour { max-width:860px; margin:0 auto 56px; border-radius:14px; border:1px solid var(--line-2); overflow:hidden; background:var(--bg); box-shadow:0 30px 80px -30px rgba(59,130,246,.4); }
+.tour img { width:100%; height:auto; }
+.tour-cap { text-align:center; font-size:13px; color:var(--dim); margin:-40px 0 48px; }
+
+/* ── steps ── */
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:s; }
+.step { position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; counter-increment:s; }
+.step::before { content:counter(s); display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent-soft); color:var(--accent-2); font:700 15px var(--head); margin-bottom:16px; }
+.step h3 { font:600 17px var(--head); margin-bottom:6px; color:#fff; }
+.step p { font-size:14.5px; color:var(--muted); }
+
+/* ── download ── */
+.dl { max-width:620px; margin:0 auto; background:var(--card); border:1px solid var(--line-2); border-radius:18px; padding:34px 30px; text-align:center; }
+.dl h3 { font:600 22px var(--head); color:#fff; margin-bottom:6px; }
+.dl p.sub { color:var(--muted); font-size:15px; margin-bottom:22px; }
+.dl form { display:flex; gap:10px; }
+.dl input { flex:1; min-width:0; background:var(--bg); border:1px solid var(--line-2); color:var(--text); font:500 16px ui-monospace,Consolas,monospace; letter-spacing:.04em; text-transform:uppercase; padding:13px 16px; border-radius:10px; transition:border-color .15s; }
+.dl input::placeholder { color:var(--dim); text-transform:none; letter-spacing:0; font-family:var(--body); }
+.dl input:focus { outline:none; border-color:var(--accent); }
+.dl .btn[disabled] { opacity:.6; cursor:wait; }
+.dl-msg { margin-top:16px; font-size:14.5px; min-height:22px; }
+.dl-msg.err { color:#f87171; } .dl-msg.ok { color:var(--green); }
+.dl-go { margin-top:18px; display:none; }
+.dl-go.show { display:block; }
+.dl-help { margin-top:22px; font-size:13px; color:var(--dim); }
+.dl-help a { color:var(--accent-2); }
+@media (max-width:560px) { .dl form { flex-direction:column; } .dl { padding:26px 18px; } }
+
+/* ── pricing ── */
+.plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:stretch; }
+.plan { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 24px; }
+.plan.pop { border-color:var(--accent); background:linear-gradient(180deg,rgba(59,130,246,.1),var(--card) 55%); box-shadow:0 20px 60px -30px rgba(59,130,246,.6); }
+.plan .tag { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff; font:600 12px var(--body); padding:4px 12px; border-radius:999px; white-space:nowrap; }
+.plan h3 { font:600 16px var(--body); color:var(--muted); }
+.price { font:700 44px var(--head); letter-spacing:-.02em; color:#fff; margin:8px 0 2px; }
+.price small { font:500 16px var(--body); color:var(--muted); letter-spacing:0; }
+.per { font-size:13px; color:var(--dim); margin-bottom:20px; }
+.plan ul { margin-bottom:26px; flex:1; }
+.plan li { font-size:14.5px; color:var(--muted); padding:7px 0; border-top:1px solid var(--line); display:flex; gap:8px; }
+.plan li::before { content:"\2713"; color:var(--green); font-weight:700; }
+.plan .btn { width:100%; }
+.pay { margin-top:26px; text-align:center; font-size:14px; color:var(--muted); }
+.pay b { color:var(--text); font-weight:500; }
+
+/* ── changelog ── */
+.log { max-width:760px; margin:0 auto; border-left:1px solid var(--line-2); padding-left:28px; }
+.entry { position:relative; padding-bottom:36px; }
+.entry:last-child { padding-bottom:0; }
+.entry::before { content:""; position:absolute; left:-34px; top:7px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); }
+.entry:first-child::before { background:var(--accent); box-shadow:0 0 14px var(--accent); }
+.entry .meta { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.entry .ver { font:700 20px var(--head); color:#fff; }
+.entry .date { font-size:13px; color:var(--dim); }
+.entry li { font-size:15px; color:var(--muted); padding:3px 0 3px 16px; position:relative; }
+.entry li::before { content:""; position:absolute; left:0; top:.85em; width:5px; height:5px; border-radius:50%; background:var(--dim); }
+
+/* ── faq ── */
+.faq { max-width:780px; margin:0 auto; }
+.q { border-bottom:1px solid var(--line); }
+.q button { width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; text-align:left; background:none; border:0; color:var(--text); font:500 17px var(--body); padding:22px 0; cursor:pointer; }
+.q button:hover { color:#fff; }
+.q .pl { flex:none; width:22px; height:22px; position:relative; }
+.q .pl::before,.q .pl::after { content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; background:var(--muted); transform:translate(-50%,-50%); transition:transform .25s; }
+.q .pl::after { transform:translate(-50%,-50%) rotate(90deg); }
+.q button[aria-expanded="true"] .pl::after { transform:translate(-50%,-50%) rotate(0); }
+.a { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
+.a > div { overflow:hidden; }
+.a p { padding:0 0 22px; color:var(--muted); font-size:15.5px; max-width:42em; }
+.q button[aria-expanded="true"] + .a { grid-template-rows:1fr; }
+
+/* ── cta ── */
+.cta { padding:40px 0 96px; }
+.cta-box { text-align:center; padding:64px 24px; border:1px solid var(--line-2); border-radius:22px; background:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(59,130,246,.22), transparent 70%), var(--surface); }
+.cta-box h2 { margin:0 auto 12px; }
+.cta-box p { color:var(--muted); margin-bottom:28px; }
+
+/* ── terms ── */
+.terms { max-width:780px; margin:0 auto; list-style:none; counter-reset:t; padding:0; }
+.terms li { counter-increment:t; position:relative; padding:18px 0 18px 44px; border-bottom:1px solid var(--line); color:var(--muted); font-size:15.5px; }
+.terms li::before { content:counter(t); position:absolute; left:0; top:18px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-2); font:700 13px var(--head); }
+.terms b { color:var(--text); font-weight:600; }
+
+/* ── footer ── */
+footer { border-top:1px solid var(--line); padding:36px 0; font-size:14px; color:var(--dim); }
+footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+footer img { height:22px; opacity:.85; }
+footer ul { display:flex; gap:22px; }
+footer a:hover { color:var(--text); }
+.disc { margin-top:18px; width:100%; font-size:12.5px; line-height:1.6; color:var(--dim); }
+
+/* ── reveal ── */
+.rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.rv.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) { .rv { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } .a { transition:none; } }
+
+/* ── responsive ── */
+.nav-links .m-only { display:none; }
+@media (max-width:980px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .plans { grid-template-columns:repeat(2,1fr); }
+  .steps { grid-template-columns:repeat(2,1fr); }
+  .show-grid { grid-template-columns:1fr; gap:28px; }
+  .facts { grid-template-columns:repeat(2,1fr); }
+  .fact:nth-child(2) { border-right:0; }
+  .fact:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+}
+@media (max-width:760px) {
+  section { padding:68px 0; }
+  .hero { padding-top:56px; }
+  .menu-toggle { display:block; margin-left:auto; }
+  .nav-right { display:none; }
+  .nav-links { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; gap:0; margin:0; background:var(--surface); border-bottom:1px solid var(--line); padding:8px 24px 16px; }
+  .nav-links.open { display:flex; }
+  .nav-links a { padding:13px 0; font-size:16px; border-bottom:1px solid var(--line); }
+  .nav-links .m-only { display:block; }
+}
+@media (max-width:560px) {
+  .grid, .plans, .steps { grid-template-columns:1fr; }
+  .wrap { padding:0 18px; }
+  .btn { width:100%; }
+  .hero-btns { flex-direction:column; }
+  .shot { margin-top:40px; border-radius:10px; }
+}
+</style>
+<style>
+.legal{padding:64px 0 96px}
+.legal .wrap{max-width:780px}
+.legal h1{font:700 clamp(30px,5vw,42px)/1.15 var(--head);margin-bottom:10px}
+.legal .upd{color:var(--dim);font-size:14px;margin-bottom:36px}
+.legal h2{font:600 20px var(--head);margin:34px 0 10px;color:var(--text)}
+.legal p,.legal li{color:var(--muted);font-size:15.5px}
+.legal ul{padding-left:20px;margin:8px 0}
+.legal li{margin:6px 0}
+.legal a{color:var(--accent-2)}
+.legal b{color:var(--text);font-weight:600}
+.legal .note{margin-top:36px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14.5px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Ana menü">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="FlueX ana sayfa"><img src="assets/logo.png" alt="FlueX" width="104" height="26"></a>
+    <ul class="nav-links" style="margin-left:auto"><li><a href="/">&larr; Ana sayfa</a></li></ul>
+  </div>
+</nav>
+<main class="legal"><div class="wrap">
+<h1>Gizlilik Politikası</h1>
+<p class="upd">Son güncelleme: 20 Aralık 2026</p>
+<p>FlueX'i kullanırken mümkün olduğunca az veri topluyoruz. Aşağıda hangi verinin neden tutulduğunu ve neyin tutulmadığını bulabilirsin.</p>
+<h2>Hangi verileri tutuyoruz?</h2>
+<ul>
+<li><b>Lisans anahtarı</b> ve anahtarın bağlandığı <b>bilgisayar kimliği (HWID).</b> HWID, bilgisayarının donanımından üretilen bir tanımlayıcıdır; lisansın tek bilgisayarda kullanılmasını sağlamak için gerekir.</li>
+<li><b>Lisans doğrulama kayıtları:</b> anahtarın ne zaman ve hangi sürümle doğrulandığı, lisansın başlangıç ve bitiş tarihi.</li>
+<li><b>İndirme kayıtları:</b> paketi indirirken anahtarın, IP adresin ve indirme zamanın kaydedilir. Bu, anahtarın kötüye kullanılmasını ve aşırı indirmeyi önlemek içindir.</li>
+<li><b>Sunucu kayıtları:</b> güvenlik amacıyla lisans sunucusu IP adresi gibi teknik bağlantı bilgilerini kısa süreli kaydedebilir.</li>
+</ul>
+<h2>Hangi verileri tutmuyoruz?</h2>
+<ul>
+<li>Knight Online kullanıcı adını, şifreni ya da hesabına ait bilgileri <b>istemeyiz ve toplamayız.</b> FlueX oyun hesabının şifresini okumaz ve göndermez.</li>
+<li>Bot ayarların, profillerin ve günlük dosyaların <b>bilgisayarında</b> (<code>%APPDATA%\FlueX</code>) kalır; sunucumuza gönderilmez.</li>
+<li>Kart ya da banka bilgisi bu sitede veya yazılımda toplanmaz.</li>
+</ul>
+<h2>Ödeme ve iletişim</h2>
+<p>Satın alma şimdilik Discord sunucumuzdaki destek bileti (ticket) üzerinden yapılır. Orada paylaştığın bilgiler Discord'un kendi koşullarına tabidir. Ödeme sırasında yalnızca ödemeyi eşleştirmek için gereken bilgiyi paylaşmanı isteriz. Ticket kayıtları, destek verebilmek ve olası anlaşmazlıkları çözebilmek için tutulur.</p>
+<h2>Üçüncü taraflar</h2>
+<ul>
+<li>Bu site yazı tiplerini <b>Google Fonts</b>'tan yükler; bu sırada tarayıcın Google'a bağlanır ve IP adresin Google tarafından görülebilir.</li>
+<li>Siteyi <b>GitHub Pages</b> barındırır; sunucu kayıtları GitHub tarafından tutulabilir.</li>
+<li>Destek ve topluluk için <b>Discord</b> kullanılır; Discord kendi gizlilik politikasıyla çalışır.</li>
+<li>Bu sitede reklam ya da takip (analitik) çerezi kullanmıyoruz.</li>
+</ul>
+<h2>Verilerin saklanması ve silinmesi</h2>
+<p>Lisans ve indirme kayıtları, lisansın geçerlilik süresi boyunca ve olası itirazları çözmek için makul bir süre daha tutulur. Kayıtlarının silinmesini istersen Discord'daki destek biletinden bize yaz; yasal bir saklama zorunluluğu yoksa talebini yerine getiririz. Lisansın aktifken silinen kayıt, lisansın çalışmaya devam etmesini engelleyebilir.</p>
+<h2>Verilerin paylaşılması</h2>
+<p>Verilerini satmayız ve reklam amacıyla paylaşmayız. Yasal bir zorunluluk olmadıkça üçüncü kişilerle paylaşmayız.</p>
+<h2>İletişim</h2>
+<p>Sorularını <a href="https://discord.gg/Yk99gtAZxm" target="_blank" rel="noopener">Discord sunucumuzda</a> ticket açarak iletebilirsin.</p>
+<p class="note">Bu metin bilgilendirme amaçlıdır ve hukuki danışmanlık yerine geçmez.</p>
+</div></main>
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="FlueX" width="88" height="22" loading="lazy">
+    <ul>
+      <li><a href="https://discord.gg/Yk99gtAZxm" target="_blank" rel="noopener">Discord</a></li>
+      <li><a href="/#sss">SSS</a></li>
+      <li><a href="/#sartlar">Kullanım Şartları</a></li>
+      <li><a href="gizlilik.html">Gizlilik</a></li>
+      <li><a href="iade.html">İade ve Teslimat</a></li>
+    </ul>
+    <span>&copy; 2026 FlueX</span>
+  </div>
+</footer>
+</body>
+</html>
