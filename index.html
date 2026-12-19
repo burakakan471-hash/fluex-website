@@ -128,6 +128,23 @@ h2 { font:700 clamp(28px,4vw,42px)/1.15 var(--head); letter-spacing:-.02em; max-
 .step h3 { font:600 17px var(--head); margin-bottom:6px; color:#fff; }
 .step p { font-size:14.5px; color:var(--muted); }
 
+/* ── download ── */
+.dl { max-width:620px; margin:0 auto; background:var(--card); border:1px solid var(--line-2); border-radius:18px; padding:34px 30px; text-align:center; }
+.dl h3 { font:600 22px var(--head); color:#fff; margin-bottom:6px; }
+.dl p.sub { color:var(--muted); font-size:15px; margin-bottom:22px; }
+.dl form { display:flex; gap:10px; }
+.dl input { flex:1; min-width:0; background:var(--bg); border:1px solid var(--line-2); color:var(--text); font:500 16px ui-monospace,Consolas,monospace; letter-spacing:.04em; text-transform:uppercase; padding:13px 16px; border-radius:10px; transition:border-color .15s; }
+.dl input::placeholder { color:var(--dim); text-transform:none; letter-spacing:0; font-family:var(--body); }
+.dl input:focus { outline:none; border-color:var(--accent); }
+.dl .btn[disabled] { opacity:.6; cursor:wait; }
+.dl-msg { margin-top:16px; font-size:14.5px; min-height:22px; }
+.dl-msg.err { color:#f87171; } .dl-msg.ok { color:var(--green); }
+.dl-go { margin-top:18px; display:none; }
+.dl-go.show { display:block; }
+.dl-help { margin-top:22px; font-size:13px; color:var(--dim); }
+.dl-help a { color:var(--accent-2); }
+@media (max-width:560px) { .dl form { flex-direction:column; } .dl { padding:26px 18px; } }
+
 /* ── pricing ── */
 .plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:stretch; }
 .plan { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 24px; }
@@ -237,6 +254,7 @@ footer a:hover { color:var(--text); }
       <li><a href="#ozellikler">Özellikler</a></li>
       <li><a href="#arayuz">Arayüz</a></li>
       <li><a href="#baslangic">Başlangıç</a></li>
+      <li><a href="#indir">İndir</a></li>
       <li><a href="#fiyat">Fiyat</a></li>
       <li><a href="#notlar">Notlar</a></li>
       <li><a href="#sss">SSS</a></li>
@@ -409,6 +427,27 @@ footer a:hover { color:var(--text); }
   </div>
 </section>
 
+<section id="indir">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">İndir</div>
+      <h2>Lisans anahtarın var mı?</h2>
+      <p class="sec-sub">FlueX'i sadece lisans sahipleri indirebilir. Anahtarını gir, indirme butonu açılsın.</p>
+    </div>
+    <div class="dl rv">
+      <h3>Anahtarını doğrula</h3>
+      <p class="sub">Anahtar şu biçimdedir: FLUX-XXXX-XXXX-XXXX-XXXX</p>
+      <form id="dlForm" autocomplete="off">
+        <input id="dlKey" type="text" inputmode="text" maxlength="32" spellcheck="false" placeholder="Lisans anahtarını yapıştır" aria-label="Lisans anahtarı" required>
+        <button class="btn btn-fill" id="dlBtn" type="submit">Doğrula</button>
+      </form>
+      <div class="dl-msg" id="dlMsg" role="status" aria-live="polite"></div>
+      <a class="btn btn-fill dl-go" id="dlGo" href="#indir">FlueX'i İndir</a>
+      <p class="dl-help">Anahtarın yok mu? <a href="#fiyat">Paketini seç</a>. Sorun yaşarsan <a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener">Discord'da</a> ticket aç.</p>
+    </div>
+  </div>
+</section>
+
 <section id="fiyat">
   <div class="wrap">
     <div class="sec-head center rv">
@@ -550,6 +589,33 @@ footer a:hover { color:var(--text); }
       document.querySelectorAll('.q button').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
       b.setAttribute('aria-expanded', String(!open));
     });
+  });
+
+  // key-gated download
+  var API = 'https://api.fluex.cc';
+  var form = document.getElementById('dlForm'), keyEl = document.getElementById('dlKey'), btn2 = document.getElementById('dlBtn'),
+      msg = document.getElementById('dlMsg'), go = document.getElementById('dlGo');
+  function say(text, cls) { msg.textContent = text; msg.className = 'dl-msg' + (cls ? ' ' + cls : ''); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var key = keyEl.value.trim().toUpperCase();
+    go.classList.remove('show'); go.removeAttribute('href');
+    if (!key) { say('Anahtarını gir.', 'err'); return; }
+    btn2.disabled = true; btn2.textContent = 'Kontrol ediliyor...'; say('');
+    fetch(API + '/api/download/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: key }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d.status === 'ok') {
+          var mb = d.size ? ' · ' + (d.size / 1048576).toFixed(0) + ' MB' : '';
+          say('Anahtar doğrulandı. Sürüm ' + d.version + mb + ' · ' + d.days_left + ' gün kaldı.', 'ok');
+          go.href = API + '/api/download/file?token=' + encodeURIComponent(d.token);
+          go.classList.add('show');
+        } else {
+          say(d.message || 'Bir sorun oluştu. Tekrar dene.', 'err');
+        }
+      })
+      .catch(function () { say('Sunucuya ulaşılamadı. Biraz sonra tekrar dene ya da Discord\'dan haber ver.', 'err'); })
+      .then(function () { btn2.disabled = false; btn2.textContent = 'Doğrula'; });
   });
 
   // interface tabs
