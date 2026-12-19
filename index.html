@@ -145,6 +145,7 @@ h2 { font:700 clamp(28px,4vw,42px)/1.15 var(--head); letter-spacing:-.02em; max-
 .dl-msg.err { color:#f87171; } .dl-msg.ok { color:var(--green); }
 .dl-go { margin-top:18px; display:none; }
 .dl-go.show { display:block; }
+.dl-ver { font-size:13px; color:var(--accent-2); margin:-4px 0 14px; }
 .dl-help { margin-top:22px; font-size:13px; color:var(--dim); }
 .dl-help a { color:var(--accent-2); }
 @media (max-width:560px) { .dl form { flex-direction:column; } .dl { padding:26px 18px; } }
@@ -441,6 +442,7 @@ footer a:hover { color:var(--text); }
     <div class="dl rv">
       <h3>Anahtarını doğrula</h3>
       <p class="sub">Anahtar şu biçimdedir: FLUX-XXXX-XXXX-XXXX-XXXX</p>
+      <p class="dl-ver" id="dlVer" hidden></p>
       <form id="dlForm" autocomplete="off">
         <input id="dlKey" type="text" inputmode="text" maxlength="32" spellcheck="false" placeholder="Lisans anahtarını yapıştır" aria-label="Lisans anahtarı" required>
         <button class="btn btn-fill" id="dlBtn" type="submit">Doğrula</button>
@@ -644,6 +646,21 @@ footer a:hover { color:var(--text); }
     en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
   }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
   els.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 60 + 'ms'; io.observe(e); });
+})();
+
+(function(){
+  var A='https://api.fluex.cc';
+  try{
+    fetch(A+'/api/site/version').then(function(r){return r.json()}).then(function(v){
+      var el=document.getElementById('dlVer'); if(!el||!v.version) return;
+      var mb=v.size?(v.size/1048576).toFixed(0)+' MB':''; var d='';
+      if(v.published_at){ d=new Date(v.published_at).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}); }
+      el.textContent='Son sürüm: v'+v.version+(d?' · '+d:'')+(mb?' · '+mb:''); el.hidden=false;
+    }).catch(function(){});
+    if(navigator.doNotTrack!=='1'){
+      fetch(A+'/api/site/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
 })();
 </script>
 </body>

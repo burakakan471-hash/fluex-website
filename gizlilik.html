@@ -270,6 +270,7 @@ footer a:hover { color:var(--text); }
 <li><b>Lisans anahtarı</b> ve anahtarın bağlandığı <b>bilgisayar kimliği (HWID).</b> HWID, bilgisayarının donanımından üretilen bir tanımlayıcıdır; lisansın tek bilgisayarda kullanılmasını sağlamak için gerekir.</li>
 <li><b>Lisans doğrulama kayıtları:</b> anahtarın ne zaman ve hangi sürümle doğrulandığı, lisansın başlangıç ve bitiş tarihi.</li>
 <li><b>İndirme kayıtları:</b> paketi indirirken anahtarın, IP adresin ve indirme zamanın kaydedilir. Bu, anahtarın kötüye kullanılmasını ve aşırı indirmeyi önlemek içindir.</li>
+<li><b>Çerezsiz ziyaretçi sayacı:</b> siteyi kaç kişinin, hangi sayfaya, hangi siteden gelerek açtığını saymak için kendi sunucumuzda basit bir sayaç çalışır. IP adresin ve tarayıcı bilgin, her gün değişen rastgele bir anahtarla tek yönlü karıştırılıp yalnızca bellekte tutulur; kaydedilmez, çerez kullanılmaz ve seni günler arası izlemez. Veride yalnızca günlük toplamlar (ziyaretçi sayısı, sayfa, gelinen site) kalır. Tarayıcında "Do Not Track" açıksa sayılmazsın.</li>
 <li><b>Sunucu kayıtları:</b> güvenlik amacıyla lisans sunucusu IP adresi gibi teknik bağlantı bilgilerini kısa süreli kaydedebilir.</li>
 </ul>
 <h2>Hangi verileri tutmuyoruz?</h2>
@@ -285,7 +286,7 @@ footer a:hover { color:var(--text); }
 <li>Bu site yazı tiplerini <b>Google Fonts</b>'tan yükler; bu sırada tarayıcın Google'a bağlanır ve IP adresin Google tarafından görülebilir.</li>
 <li>Siteyi <b>GitHub Pages</b> barındırır; sunucu kayıtları GitHub tarafından tutulabilir.</li>
 <li>Destek ve topluluk için <b>Discord</b> kullanılır; Discord kendi gizlilik politikasıyla çalışır.</li>
-<li>Bu sitede reklam ya da takip (analitik) çerezi kullanmıyoruz.</li>
+<li>Bu sitede reklam ya da üçüncü taraf takip çerezi kullanmıyoruz.</li>
 </ul>
 <h2>Verilerin saklanması ve silinmesi</h2>
 <p>Lisans ve indirme kayıtları, lisansın geçerlilik süresi boyunca ve olası itirazları çözmek için makul bir süre daha tutulur. Kayıtlarının silinmesini istersen Discord'daki destek biletinden bize yaz; yasal bir saklama zorunluluğu yoksa talebini yerine getiririz. Lisansın aktifken silinen kayıt, lisansın çalışmaya devam etmesini engelleyebilir.</p>
@@ -308,5 +309,15 @@ footer a:hover { color:var(--text); }
     <span>&copy; 2026 FlueX</span>
   </div>
 </footer>
+<script>
+(function(){
+  var A='https://api.fluex.cc';
+  try{
+    if(navigator.doNotTrack!=='1'){
+      fetch(A+'/api/site/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

@@ -297,5 +297,15 @@ footer a:hover { color:var(--text); }
     <span>&copy; 2026 FlueX</span>
   </div>
 </footer>
+<script>
+(function(){
+  var A='https://api.fluex.cc';
+  try{
+    if(navigator.doNotTrack!=='1'){
+      fetch(A+'/api/site/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
