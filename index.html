@@ -3,1102 +3,560 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>FlueX - Knight Online Bot</title>
-<meta name="claude:search" content="FlueX Knight Online USKO bot. Otomatik avlanma, hedef seçimi, saldırı, HP MP potion, loot toplama. Gaming otomasyon aracı.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>FlueX | Knight Online (USKO) Oto Avlanma Botu</title>
+<meta name="description" content="FlueX: Knight Online USKO için Türkçe oto avlanma botu. Oto hedef seçimi, skill sırası, potion, tedarik turu, rota, alarm ve seans geçmişi tek pencerede.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FlueX | Knight Online Oto Avlanma Botu">
+<meta property="og:description" content="Avlanmayı otomatiğe al: hedef, skill, potion, tedarik, rota ve alarm tek pencerede. Tamamen Türkçe.">
+<meta property="og:image" content="assets/bot-genel.png">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* FlueX — midnight with electric blue pulse */
   --bg: #06080d;
-  --bg-surface: #0b0e16;
-  --bg-card: #10141f;
-  --bg-hover: #161b2a;
+  --surface: #0b0e16;
+  --card: #10141f;
+  --hover: #161b2a;
   --text: #d8dce8;
-  --text-dim: #5a6380;
+  --muted: #9aa3bd;
+  --dim: #5f6985;
   --accent: #3b82f6;
-  --accent-soft: rgba(59, 130, 246, 0.12);
-  --accent-glow: rgba(59, 130, 246, 0.35);
+  --accent-2: #6ca8fa;
+  --accent-soft: rgba(59,130,246,.12);
   --green: #22c55e;
-  --green-soft: rgba(34, 197, 94, 0.12);
-  --red: #ef4444;
   --yellow: #eab308;
-  --border: rgba(255,255,255,0.06);
-  --radius: 12px;
-  --font-heading: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  --line: rgba(255,255,255,.07);
+  --line-2: rgba(255,255,255,.12);
+  --radius: 14px;
+  --head: 'Space Grotesk', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
   color-scheme: dark;
 }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; }
+body { font-family:var(--body); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img { max-width:100%; display:block; }
+a { color:inherit; text-decoration:none; }
+ul { list-style:none; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+:focus-visible { outline:2px solid var(--accent-2); outline-offset:3px; border-radius:6px; }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f0f2f7; --bg-surface: #f7f8fb; --bg-card: #ffffff;
-    --bg-hover: #ebedf4; --text: #111827; --text-dim: #6b7280;
-    --accent: #2563eb; --accent-soft: rgba(37,99,235,0.08);
-    --accent-glow: rgba(37,99,235,0.2);
-    --green: #16a34a; --green-soft: rgba(22,163,74,0.08);
-    --border: rgba(0,0,0,0.07);
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #f0f2f7; --bg-surface: #f7f8fb; --bg-card: #ffffff;
-  --bg-hover: #ebedf4; --text: #111827; --text-dim: #6b7280;
-  --accent: #2563eb; --accent-soft: rgba(37,99,235,0.08);
-  --accent-glow: rgba(37,99,235,0.2);
-  --green: #16a34a; --green-soft: rgba(22,163,74,0.08);
-  --border: rgba(0,0,0,0.07);
-  color-scheme: light;
-}
+/* ── nav ── */
+.nav { position:sticky; top:0; z-index:50; background:rgba(6,8,13,.82); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid var(--line); }
+.nav .wrap { display:flex; align-items:center; height:64px; gap:28px; }
+.nav .logo img { height:26px; width:auto; }
+.nav-links { display:flex; gap:26px; margin-left:auto; }
+.nav-links a { font-size:14px; color:var(--muted); transition:color .15s; }
+.nav-links a:hover { color:var(--text); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.icon-btn { color:var(--muted); display:flex; padding:6px; border-radius:8px; transition:color .15s, background .15s; }
+.icon-btn:hover { color:#fff; background:var(--hover); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:10px; font:600 15px var(--body); border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, border-color .15s, box-shadow .15s; }
+.btn:active { transform:translateY(1px); }
+.btn-fill { background:var(--accent); color:#fff; box-shadow:0 6px 24px -8px rgba(59,130,246,.7); }
+.btn-fill:hover { background:#2f73e6; box-shadow:0 8px 30px -8px rgba(59,130,246,.9); }
+.btn-ghost { border-color:var(--line-2); color:var(--text); }
+.btn-ghost:hover { background:var(--hover); border-color:rgba(255,255,255,.2); }
+.btn-sm { padding:8px 16px; font-size:14px; border-radius:8px; }
+.menu-toggle { display:none; background:none; border:0; color:var(--text); padding:8px; cursor:pointer; }
 
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
+/* ── hero ── */
+.hero { position:relative; padding:84px 0 40px; text-align:center; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:-120px 0 auto 0; height:640px; background:radial-gradient(ellipse 60% 55% at 50% 0%, rgba(59,130,246,.22), transparent 70%); pointer-events:none; }
+.hero::after { content:""; position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size:56px 56px; mask-image:radial-gradient(ellipse 70% 50% at 50% 0%, #000 20%, transparent 75%); -webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 0%, #000 20%, transparent 75%); opacity:.5; pointer-events:none; }
+.hero .wrap { position:relative; z-index:1; }
+.badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border:1px solid var(--line-2); border-radius:999px; font-size:13px; color:var(--muted); background:rgba(255,255,255,.03); }
+.badge i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
+h1 { font:700 clamp(38px,6.4vw,68px)/1.06 var(--head); letter-spacing:-.025em; margin:24px auto 20px; max-width:14em; }
+h1 em { font-style:normal; background:linear-gradient(100deg,var(--accent-2),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead { max-width:36em; margin:0 auto 32px; font-size:clamp(16px,2vw,19px); color:var(--muted); }
+.hero-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.hero-note { margin-top:18px; font-size:13px; color:var(--dim); }
 
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.shot { position:relative; margin:56px auto 0; max-width:960px; border-radius:14px; border:1px solid var(--line-2); background:var(--surface); box-shadow:0 40px 100px -30px rgba(59,130,246,.35), 0 0 0 1px rgba(0,0,0,.5); overflow:hidden; }
+.shot img { width:100%; height:auto; }
 
-/* ─── NAV ─── */
-.nav {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(6,8,13,0.85);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .nav { background: rgba(240,242,247,0.85); }
-}
-:root[data-theme="light"] .nav { background: rgba(240,242,247,0.85); }
+/* ── facts strip ── */
+.facts { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); margin-top:56px; }
+.fact { padding:24px 20px; text-align:center; border-right:1px solid var(--line); }
+.fact:last-child { border-right:0; }
+.fact b { display:block; font:700 24px var(--head); color:#fff; }
+.fact span { font-size:13px; color:var(--muted); }
 
-.nav .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 60px;
-}
-.brand {
-  font-family: var(--font-heading); font-weight: 700; font-size: 22px;
-  letter-spacing: -0.5px; display: flex; align-items: center; gap: 3px;
-}
-.brand .x { color: var(--accent); }
-.nav-links { display: flex; gap: 32px; list-style: none; }
-.nav-links a {
-  color: var(--text-dim); font-size: 14px; font-weight: 500;
-  text-decoration: none; transition: color 0.15s;
-}
-.nav-links a:hover { color: var(--text); }
-.nav-discord {
-  color: var(--text-dim);
-  display: flex; align-items: center;
-  transition: color 0.2s;
-}
-.nav-discord:hover { color: #5865F2; }
-.nav-cta {
-  background: var(--accent); color: #fff;
-  padding: 8px 20px; border-radius: 8px;
-  font-size: 13px; font-weight: 600;
-  text-decoration: none; transition: all 0.2s;
-}
-.nav-cta:hover { filter: brightness(1.1); text-decoration: none; }
+/* ── sections ── */
+section { padding:96px 0; }
+.eyebrow { font:600 13px var(--body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent-2); margin-bottom:12px; }
+h2 { font:700 clamp(28px,4vw,42px)/1.15 var(--head); letter-spacing:-.02em; max-width:18em; }
+.sec-sub { margin-top:14px; max-width:40em; color:var(--muted); font-size:17px; }
+.sec-head { margin-bottom:48px; }
+.center { text-align:center; } .center h2, .center .sec-sub { margin-left:auto; margin-right:auto; }
 
-/* ─── HERO ─── */
-.hero {
-  position: relative;
-  padding: 100px 0 80px;
-  text-align: center;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
-  width: 800px; height: 600px;
-  background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
-  pointer-events: none;
-  opacity: 0.4;
-}
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 16px; border-radius: 100px;
-  background: var(--accent-soft);
-  font-size: 13px; font-weight: 500; color: var(--accent);
-  margin-bottom: 28px;
-}
-.hero-badge::before {
-  content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 8px var(--green);
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+/* ── features ── */
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; transition:border-color .2s, transform .2s, background .2s; }
+.card:hover { border-color:rgba(59,130,246,.4); background:#121726; transform:translateY(-2px); }
+.card .ic { width:42px; height:42px; border-radius:11px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-2); margin-bottom:18px; }
+.card h3 { font:600 18px var(--head); margin-bottom:8px; color:#fff; }
+.card p { font-size:15px; color:var(--muted); }
 
-.hero h1 {
-  font-family: var(--font-heading);
-  font-size: clamp(36px, 6vw, 64px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -2px;
-  text-wrap: balance;
-  margin-bottom: 20px;
-  position: relative;
-}
-.hero h1 .accent { color: var(--accent); }
-.hero-sub {
-  font-size: 17px; color: var(--text-dim);
-  max-width: 480px; margin: 0 auto 40px;
-  line-height: 1.7;
-}
-.hero-btns {
-  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
-  margin-bottom: 64px;
-}
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 32px; border-radius: 10px;
-  font-family: var(--font-body); font-size: 15px; font-weight: 600;
-  text-decoration: none; border: none; cursor: pointer;
-  transition: all 0.2s;
-}
-.btn-fill {
-  background: var(--accent); color: #fff;
-  box-shadow: 0 4px 24px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.1);
-}
-.btn-fill:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); text-decoration:none; }
-.btn-ghost {
-  background: var(--bg-card); color: var(--text);
-  border: 1px solid var(--border);
-}
-.btn-ghost:hover { border-color: var(--accent); background: var(--bg-hover); text-decoration:none; }
+/* ── showcase ── */
+.show { background:linear-gradient(180deg,transparent,var(--surface) 12%,var(--surface) 88%,transparent); }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:22px; }
+.tab { background:none; border:1px solid var(--line); color:var(--muted); font:500 14px var(--body); padding:9px 18px; border-radius:999px; cursor:pointer; transition:all .15s; }
+.tab:hover { color:var(--text); border-color:var(--line-2); }
+.tab[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.show-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:44px; align-items:center; }
+.panel h3 { font:600 26px var(--head); margin-bottom:12px; color:#fff; }
+.panel > p { color:var(--muted); margin-bottom:18px; }
+.ticks li { position:relative; padding-left:26px; margin-bottom:9px; font-size:15px; }
+.ticks li::before { content:""; position:absolute; left:2px; top:.5em; width:10px; height:6px; border-left:2px solid var(--green); border-bottom:2px solid var(--green); transform:rotate(-45deg) translateY(-30%); }
+.panel[hidden] { display:none; }
+.shot-sm { border-radius:12px; border:1px solid var(--line-2); overflow:hidden; box-shadow:0 30px 70px -30px rgba(59,130,246,.3); background:var(--bg); }
+.shot-sm img { width:100%; height:auto; }
 
-/* ─── LIVE TERMINAL ─── */
-.term-wrap {
-  max-width: 620px; margin: 0 auto;
-  position: relative;
-}
-.term-wrap::before {
-  content: '';
-  position: absolute; inset: -1px; border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent) 0%, transparent 50%, var(--accent) 100%);
-  opacity: 0.15;
-  z-index: 0;
-}
-.term {
-  position: relative; z-index: 1;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-}
-.term-top {
-  display: flex; align-items: center;
-  padding: 12px 16px;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
-}
-.term-dots { display: flex; gap: 6px; }
-.term-dots i {
-  width: 10px; height: 10px; border-radius: 50%; display: block;
-}
-.term-dots i:nth-child(1) { background: #ef4444; }
-.term-dots i:nth-child(2) { background: #eab308; }
-.term-dots i:nth-child(3) { background: #22c55e; }
-.term-title {
-  margin-left: auto;
-  font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
-}
-.term-body {
-  padding: 20px;
-  font-family: var(--font-mono); font-size: 13px; line-height: 2;
-}
-.term-body .g { color: var(--green); }
-.term-body .b { color: var(--accent); }
-.term-body .d { color: var(--text-dim); }
-.term-body .y { color: var(--yellow); }
-.term-body .r { color: var(--red); }
+/* ── steps ── */
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:s; }
+.step { position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; counter-increment:s; }
+.step::before { content:counter(s); display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent-soft); color:var(--accent-2); font:700 15px var(--head); margin-bottom:16px; }
+.step h3 { font:600 17px var(--head); margin-bottom:6px; color:#fff; }
+.step p { font-size:14.5px; color:var(--muted); }
 
-/* ─── STATS BAR ─── */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin: 80px 0;
-}
-.stat {
-  background: var(--bg-card);
-  padding: 28px 20px;
-  text-align: center;
-}
-.stat-num {
-  font-family: var(--font-heading);
-  font-size: 32px; font-weight: 700;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.stat-label {
-  font-size: 13px; color: var(--text-dim); margin-top: 4px;
-}
+/* ── pricing ── */
+.plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:stretch; }
+.plan { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 24px; }
+.plan.pop { border-color:var(--accent); background:linear-gradient(180deg,rgba(59,130,246,.1),var(--card) 55%); box-shadow:0 20px 60px -30px rgba(59,130,246,.6); }
+.plan .tag { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff; font:600 12px var(--body); padding:4px 12px; border-radius:999px; white-space:nowrap; }
+.plan h3 { font:600 16px var(--body); color:var(--muted); }
+.price { font:700 44px var(--head); letter-spacing:-.02em; color:#fff; margin:8px 0 2px; }
+.price small { font:500 16px var(--body); color:var(--muted); letter-spacing:0; }
+.per { font-size:13px; color:var(--dim); margin-bottom:20px; }
+.plan ul { margin-bottom:26px; flex:1; }
+.plan li { font-size:14.5px; color:var(--muted); padding:7px 0; border-top:1px solid var(--line); display:flex; gap:8px; }
+.plan li::before { content:"\2713"; color:var(--green); font-weight:700; }
+.plan .btn { width:100%; }
+.pay { margin-top:26px; text-align:center; font-size:14px; color:var(--muted); }
+.pay b { color:var(--text); font-weight:500; }
 
-/* ─── FEATURES ─── */
-.features { padding: 40px 0 80px; }
-.section-label {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 12px; font-weight: 600; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--accent);
-  margin-bottom: 12px;
-}
-.section-label::before {
-  content: ''; width: 20px; height: 1px; background: var(--accent);
-}
-.section-title {
-  font-family: var(--font-heading);
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 700; letter-spacing: -1px;
-  margin-bottom: 48px;
-  text-wrap: balance;
-}
-.feat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.feat {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 28px 24px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.feat:hover {
-  border-color: rgba(59,130,246,0.3);
-  transform: translateY(-2px);
-}
-.feat-icon {
-  width: 44px; height: 44px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  font-size: 20px;
-}
-.feat-icon.blue { background: var(--accent-soft); }
-.feat-icon.green { background: var(--green-soft); }
-.feat-icon.amber { background: rgba(234,179,8,0.1); }
-.feat h3 {
-  font-family: var(--font-heading);
-  font-size: 16px; font-weight: 700;
-  margin-bottom: 8px; letter-spacing: -0.3px;
-}
-.feat p { font-size: 14px; color: var(--text-dim); line-height: 1.65; }
+/* ── changelog ── */
+.log { max-width:760px; margin:0 auto; border-left:1px solid var(--line-2); padding-left:28px; }
+.entry { position:relative; padding-bottom:36px; }
+.entry:last-child { padding-bottom:0; }
+.entry::before { content:""; position:absolute; left:-34px; top:7px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); }
+.entry:first-child::before { background:var(--accent); box-shadow:0 0 14px var(--accent); }
+.entry .meta { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.entry .ver { font:700 20px var(--head); color:#fff; }
+.entry .date { font-size:13px; color:var(--dim); }
+.entry li { font-size:15px; color:var(--muted); padding:3px 0 3px 16px; position:relative; }
+.entry li::before { content:""; position:absolute; left:0; top:.85em; width:5px; height:5px; border-radius:50%; background:var(--dim); }
 
-/* ─── HOW IT WORKS ─── */
-.how {
-  padding: 80px 0;
-}
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  position: relative;
-}
-.steps::before {
-  content: '';
-  position: absolute;
-  top: 32px; left: calc(16.66% + 24px); right: calc(16.66% + 24px);
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--green));
-  opacity: 0.3;
-}
-.step {
-  text-align: center;
-  position: relative;
-}
-.step-num {
-  width: 48px; height: 48px;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  font-family: var(--font-heading);
-  font-weight: 700; font-size: 18px;
-  position: relative; z-index: 1;
-}
-.step:nth-child(1) .step-num { background: var(--accent); color: #fff; box-shadow: 0 0 20px var(--accent-glow); }
-.step:nth-child(2) .step-num { background: linear-gradient(135deg, var(--accent), #8b5cf6); color: #fff; }
-.step:nth-child(3) .step-num { background: var(--green); color: #fff; box-shadow: 0 0 20px rgba(34,197,94,0.3); }
-.step h3 {
-  font-family: var(--font-heading);
-  font-size: 16px; font-weight: 700;
-  margin-bottom: 6px;
-}
-.step p { font-size: 14px; color: var(--text-dim); max-width: 240px; margin: 0 auto; }
+/* ── faq ── */
+.faq { max-width:780px; margin:0 auto; }
+.q { border-bottom:1px solid var(--line); }
+.q button { width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; text-align:left; background:none; border:0; color:var(--text); font:500 17px var(--body); padding:22px 0; cursor:pointer; }
+.q button:hover { color:#fff; }
+.q .pl { flex:none; width:22px; height:22px; position:relative; }
+.q .pl::before,.q .pl::after { content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; background:var(--muted); transform:translate(-50%,-50%); transition:transform .25s; }
+.q .pl::after { transform:translate(-50%,-50%) rotate(90deg); }
+.q button[aria-expanded="true"] .pl::after { transform:translate(-50%,-50%) rotate(0); }
+.a { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
+.a > div { overflow:hidden; }
+.a p { padding:0 0 22px; color:var(--muted); font-size:15.5px; max-width:42em; }
+.q button[aria-expanded="true"] + .a { grid-template-rows:1fr; }
 
-/* ─── PRICING ─── */
-.pricing { padding: 80px 0; }
-.price-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  max-width: 680px;
-  margin: 0 auto;
-}
-.price-grid.four {
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 960px;
-}
-.price-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 36px 32px;
-  position: relative;
-}
-.price-card.pop {
-  border-color: var(--accent);
-  box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(59,130,246,0.08);
-}
-.price-card.pop::after {
-  content: 'EN POPÜLER';
-  position: absolute; top: 0; right: 24px; transform: translateY(-50%);
-  background: var(--accent); color: #fff;
-  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
-  padding: 4px 14px; border-radius: 6px;
-}
-.price-name {
-  font-family: var(--font-heading);
-  font-size: 15px; font-weight: 500; color: var(--text-dim);
-  margin-bottom: 12px;
-}
-.price-amount {
-  font-family: var(--font-heading);
-  font-size: 44px; font-weight: 700;
-  letter-spacing: -2px;
-  margin-bottom: 4px;
-}
-.price-amount small {
-  font-size: 16px; font-weight: 500; color: var(--text-dim);
-  letter-spacing: 0;
-}
-.price-period { font-size: 13px; color: var(--text-dim); margin-bottom: 28px; }
-.price-list { list-style: none; margin-bottom: 32px; }
-.price-list li {
-  font-size: 14px; padding: 7px 0;
-  display: flex; align-items: center; gap: 10px;
-  color: var(--text);
-}
-.price-list li::before {
-  content: ''; width: 18px; height: 18px; flex-shrink: 0;
-  border-radius: 50%; background: var(--green);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center/12px no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E") center/12px no-repeat;
-}
-.price-btn {
-  display: block; width: 100%; text-align: center;
-  padding: 13px; border-radius: 10px;
-  font-family: var(--font-body); font-size: 15px; font-weight: 600;
-  text-decoration: none; transition: all 0.2s;
-}
-.price-btn.outline {
-  background: transparent; color: var(--text);
-  border: 1px solid var(--border);
-}
-.price-btn.outline:hover { border-color: var(--accent); background: var(--bg-hover); text-decoration:none; }
-.price-btn.solid {
-  background: var(--accent); color: #fff; border: none;
-  box-shadow: 0 4px 16px var(--accent-glow);
-}
-.price-btn.solid:hover { filter: brightness(1.1); transform: translateY(-1px); text-decoration:none; }
+/* ── cta ── */
+.cta { padding:40px 0 96px; }
+.cta-box { text-align:center; padding:64px 24px; border:1px solid var(--line-2); border-radius:22px; background:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(59,130,246,.22), transparent 70%), var(--surface); }
+.cta-box h2 { margin:0 auto 12px; }
+.cta-box p { color:var(--muted); margin-bottom:28px; }
 
-/* ─── FAQ ─── */
-.faq { padding: 80px 0; }
-.faq-list { max-width: 640px; margin: 0 auto; }
-.faq-item { border-bottom: 1px solid var(--border); }
-.faq-q {
-  display: flex; justify-content: space-between; align-items: center;
-  width: 100%; padding: 20px 0; background: none; border: none;
-  color: var(--text); font-family: var(--font-body);
-  font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
-}
-.faq-q .arrow {
-  width: 20px; height: 20px; flex-shrink: 0;
-  border-radius: 50%; background: var(--bg-hover);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px; color: var(--text-dim);
-  transition: transform 0.2s, background 0.2s;
-}
-.faq-q[aria-expanded="true"] .arrow { transform: rotate(45deg); background: var(--accent-soft); color: var(--accent); }
-.faq-a {
-  font-size: 14px; color: var(--text-dim); line-height: 1.7;
-  padding-bottom: 20px; display: none;
-}
-.faq-a.open { display: block; }
+/* ── footer ── */
+footer { border-top:1px solid var(--line); padding:36px 0; font-size:14px; color:var(--dim); }
+footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+footer img { height:22px; opacity:.85; }
+footer ul { display:flex; gap:22px; }
+footer a:hover { color:var(--text); }
+.disc { margin-top:18px; width:100%; font-size:12.5px; line-height:1.6; color:var(--dim); }
 
-/* ─── CTA ─── */
-.cta-section {
-  padding: 80px 0;
-  text-align: center;
-  position: relative;
-}
-.cta-section::before {
-  content: '';
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 600px; height: 400px;
-  background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
-  pointer-events: none; opacity: 0.2;
-}
-.cta-section h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 700; letter-spacing: -1px;
-  margin-bottom: 16px;
-  position: relative;
-}
-.cta-section p {
-  font-size: 16px; color: var(--text-dim);
-  margin-bottom: 32px; position: relative;
-}
+/* ── reveal ── */
+.rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.rv.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) { .rv { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } .a { transition:none; } }
 
-/* ─── SERVER STATUS ─── */
-.server-status { padding: 60px 0; }
-.status-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+/* ── responsive ── */
+.nav-links .m-only { display:none; }
+@media (max-width:980px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .plans { grid-template-columns:repeat(2,1fr); }
+  .steps { grid-template-columns:repeat(2,1fr); }
+  .show-grid { grid-template-columns:1fr; gap:28px; }
+  .facts { grid-template-columns:repeat(2,1fr); }
+  .fact:nth-child(2) { border-right:0; }
+  .fact:nth-child(-n+2) { border-bottom:1px solid var(--line); }
 }
-.status-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 24px;
-  display: flex; align-items: center; gap: 14px;
+@media (max-width:760px) {
+  section { padding:68px 0; }
+  .hero { padding-top:56px; }
+  .menu-toggle { display:block; margin-left:auto; }
+  .nav-right { display:none; }
+  .nav-links { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; gap:0; margin:0; background:var(--surface); border-bottom:1px solid var(--line); padding:8px 24px 16px; }
+  .nav-links.open { display:flex; }
+  .nav-links a { padding:13px 0; font-size:16px; border-bottom:1px solid var(--line); }
+  .nav-links .m-only { display:block; }
 }
-.status-dot {
-  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
-}
-.status-dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
-.status-dot.offline { background: var(--red); box-shadow: 0 0 8px var(--red); }
-.status-dot.maintenance { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
-.status-info h4 { font-size: 14px; font-weight: 600; }
-.status-info p { font-size: 12px; color: var(--text-dim); }
-
-/* ─── DOWNLOAD + FEATURES STRIP ─── */
-.dl-strip { padding: 60px 0; }
-.dl-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 36px;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 32px; flex-wrap: wrap;
-}
-.dl-left h3 {
-  font-family: var(--font-heading);
-  font-size: 22px; font-weight: 700; margin-bottom: 8px;
-}
-.dl-left p { font-size: 14px; color: var(--text-dim); }
-.dl-tags {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
-}
-.dl-tag {
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 5px 14px; border-radius: 100px;
-  font-size: 12px; font-weight: 600;
-}
-.dl-right {
-  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
-}
-.dl-ver { font-size: 12px; color: var(--text-dim); }
-
-/* ─── CHANGELOG ─── */
-.changelog { padding: 60px 0; }
-.changelog-list { max-width: 640px; margin: 0 auto; }
-.changelog-entry {
-  border-left: 2px solid var(--accent);
-  padding: 0 0 32px 24px;
-  position: relative;
-}
-.changelog-entry:last-child { padding-bottom: 0; }
-.changelog-entry::before {
-  content: '';
-  position: absolute; left: -6px; top: 4px;
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--accent);
-}
-.changelog-date {
-  font-size: 12px; color: var(--text-dim); font-family: var(--font-mono);
-  margin-bottom: 6px;
-}
-.changelog-ver {
-  font-family: var(--font-heading);
-  font-size: 16px; font-weight: 700; margin-bottom: 8px;
-}
-.changelog-items { list-style: none; }
-.changelog-items li {
-  font-size: 13px; color: var(--text-dim); padding: 3px 0;
-  display: flex; align-items: center; gap: 8px;
-}
-.changelog-items li::before {
-  content: '+'; color: var(--green); font-weight: 700; font-family: var(--font-mono);
-}
-
-/* ─── DETAILED FEATURES ─── */
-.detail-features { padding: 80px 0; }
-.detail-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-.detail-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 32px;
-}
-.detail-card h3 {
-  font-family: var(--font-heading);
-  font-size: 18px; font-weight: 700;
-  margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
-}
-.detail-card h3 .icon { font-size: 22px; }
-.detail-card p {
-  font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 12px;
-}
-.detail-card ul {
-  list-style: none;
-}
-.detail-card ul li {
-  font-size: 13px; color: var(--text-dim); padding: 4px 0;
-  display: flex; align-items: center; gap: 8px;
-}
-.detail-card ul li::before {
-  content: ''; width: 4px; height: 4px; border-radius: 50%;
-  background: var(--accent); flex-shrink: 0;
-}
-
-/* ─── FOOTER ─── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 0;
-}
-footer .wrap {
-  display: flex; justify-content: space-between; align-items: center;
-}
-footer p { font-size: 13px; color: var(--text-dim); }
-.foot-links { display: flex; gap: 24px; list-style: none; }
-.foot-links a { color: var(--text-dim); font-size: 13px; text-decoration: none; }
-.foot-links a:hover { color: var(--accent); }
-
-/* ─── FADE-IN ANIMATION ─── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.fade-in {
-  opacity: 0;
-  animation: fadeUp 0.6s ease-out forwards;
-}
-.fade-in:nth-child(1) { animation-delay: 0s; }
-.fade-in:nth-child(2) { animation-delay: 0.1s; }
-.fade-in:nth-child(3) { animation-delay: 0.2s; }
-.fade-in:nth-child(4) { animation-delay: 0.3s; }
-.fade-in:nth-child(5) { animation-delay: 0.4s; }
-.fade-in:nth-child(6) { animation-delay: 0.5s; }
-
-/* ─── MOBILE MENU ─── */
-.menu-toggle {
-  display: none;
-  background: none; border: none; cursor: pointer;
-  width: 32px; height: 32px;
-  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
-}
-.menu-toggle span {
-  display: block; width: 20px; height: 2px;
-  background: var(--text); border-radius: 2px;
-  transition: all 0.3s;
-}
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .menu-toggle { display: flex; }
-  .feat-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; gap: 40px; }
-  .steps::before { display: none; }
-  .price-grid, .price-grid.four { grid-template-columns: 1fr; max-width: 360px; }
-  .status-grid { grid-template-columns: 1fr; }
-  .dl-box { flex-direction: column; align-items: flex-start; }
-  .dl-right { align-items: flex-start; }
-  .detail-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .hero { padding: 64px 0 48px; }
-  footer .wrap { flex-direction: column; gap: 12px; }
-}
-@media (max-width: 960px) and (min-width: 769px) {
-  .price-grid.four { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 480px) {
-  .stats { grid-template-columns: 1fr; }
+@media (max-width:560px) {
+  .grid, .plans, .steps { grid-template-columns:1fr; }
+  .wrap { padding:0 18px; }
+  .btn { width:100%; }
+  .hero-btns { flex-direction:column; }
+  .shot { margin-top:40px; border-radius:10px; }
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="nav">
+<nav class="nav" aria-label="Ana menü">
   <div class="wrap">
-    <div class="brand">Flue<span class="x">X</span></div>
-    <ul class="nav-links">
-      <li><a href="#features">Özellikler</a></li>
-      <li><a href="#status">Durum</a></li>
-      <li><a href="#download">İndir</a></li>
-      <li><a href="#changelog">Notlar</a></li>
-      <li><a href="#pricing">Fiyat</a></li>
-      <li><a href="#faq">SSS</a></li>
-    </ul>
-    <a href="https://discord.gg/pvFv2dhaNd" target="_blank" class="nav-discord" title="Discord">
-      <svg width="22" height="22" viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M60.1 4.9A58.5 58.5 0 0045.4.2a.2.2 0 00-.2.1 40.7 40.7 0 00-1.8 3.7 54 54 0 00-16.2 0A26.4 26.4 0 0025.4.3a.2.2 0 00-.2-.1A58.4 58.4 0 0010.5 4.9a.2.2 0 00-.1.1C1.5 18.7-.9 32.2.3 45.5v.2a58.9 58.9 0 0017.7 9 .2.2 0 00.3-.1 42.1 42.1 0 003.6-5.9.2.2 0 00-.1-.3 38.8 38.8 0 01-5.5-2.6.2.2 0 01 0-.4l1.1-.9a.2.2 0 01.2 0 42 42 0 0035.6 0 .2.2 0 01.2 0l1.1.9a.2.2 0 010 .4 36.4 36.4 0 01-5.5 2.6.2.2 0 00-.1.3 47.2 47.2 0 003.6 5.9.2.2 0 00.3.1A58.7 58.7 0 0070.5 45.7v-.2c1.4-15-2.3-28.1-9.8-39.7a.2.2 0 00-.1 0zM23.7 37.3c-3.4 0-6.3-3.2-6.3-7s2.8-7 6.3-7 6.4 3.1 6.3 7-2.8 7-6.3 7zm23.3 0c-3.5 0-6.3-3.2-6.3-7s2.8-7 6.3-7 6.4 3.1 6.3 7-2.8 7-6.3 7z"/>
-      </svg>
-    </a>
-    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
+    <a href="#top" class="logo" aria-label="FlueX ana sayfa"><img src="assets/logo.png" alt="FlueX" width="104" height="26"></a>
+    <button class="menu-toggle" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <a href="#pricing" class="nav-cta">Satın Al</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#ozellikler">Özellikler</a></li>
+      <li><a href="#arayuz">Arayüz</a></li>
+      <li><a href="#baslangic">Başlangıç</a></li>
+      <li><a href="#fiyat">Fiyat</a></li>
+      <li><a href="#notlar">Notlar</a></li>
+      <li><a href="#sss">SSS</a></li>
+      <li class="m-only"><a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener">Discord</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener" class="icon-btn" aria-label="Discord" title="Discord">
+        <svg width="22" height="22" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0045.4.2a.2.2 0 00-.2.1 40.7 40.7 0 00-1.8 3.7 54 54 0 00-16.2 0A26.4 26.4 0 0025.4.3a.2.2 0 00-.2-.1A58.4 58.4 0 0010.5 4.9a.2.2 0 00-.1.1C1.5 18.7-.9 32.2.3 45.5v.2a58.9 58.9 0 0017.7 9 .2.2 0 00.3-.1 42.1 42.1 0 003.6-5.9.2.2 0 00-.1-.3 38.8 38.8 0 01-5.5-2.6.2.2 0 010-.4l1.1-.9a.2.2 0 01.2 0 42 42 0 0035.8 0 .2.2 0 01.2 0l1.1.9a.2.2 0 010 .4 36.4 36.4 0 01-5.5 2.6.2.2 0 00-.1.3 47.3 47.3 0 003.6 5.9.2.2 0 00.3.1 58.7 58.7 0 0017.8-9v-.2c1.4-15.2-2.3-28.6-9.8-40.4a.2.2 0 00-.1-.1zM23.7 37.3c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2z"/></svg>
+      </a>
+      <a href="#fiyat" class="btn btn-fill btn-sm">Satın Al</a>
+    </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
+<header class="hero" id="top">
   <div class="wrap">
-    <div class="hero-badge">USKO Uyumlu &middot; v2.0</div>
-    <h1>Avlanmayı <span class="accent">otomatiğe</span> al</h1>
-    <p class="hero-sub">Hedef seç, saldır, potion iç, loot topla. Hepsi arka planda, sen AFK.</p>
+    <div class="badge"><i></i> USKO v2640 uyumlu &middot; Tamamen Türkçe</div>
+    <h1>Avlanmayı <em>otomatiğe</em> al</h1>
+    <p class="lead">Hedef seçimi, skill sırası, potion, tedarik turu, rota ve alarm tek pencerede. FlueX avlanırken sen başka işine bak.</p>
     <div class="hero-btns">
-      <a href="#pricing" class="btn btn-fill">Hemen Başla</a>
-      <a href="#features" class="btn btn-ghost">Nasıl Çalışıyor?</a>
+      <a href="#fiyat" class="btn btn-fill">Hemen Başla</a>
+      <a href="#ozellikler" class="btn btn-ghost">Neler yapıyor?</a>
     </div>
+    <p class="hero-note">Lisans HWID'ye bağlıdır &middot; Kurulum dakikalar sürer &middot; Discord'da destek</p>
+    <div class="shot rv"><img src="assets/bot-genel.png" alt="FlueX arayüzü: Genel sekmesi" width="1050" height="620"></div>
+  </div>
+</header>
 
-    <div class="term-wrap">
-      <div class="term">
-        <div class="term-top">
-          <div class="term-dots"><i></i><i></i><i></i></div>
-          <span class="term-title">fluex_controller.exe</span>
-        </div>
-        <div class="term-body">
-<span class="b">[fluex]</span> Bağlantı: <span class="g">OK</span> <span class="d">PID 12840</span>
-<span class="b">[fluex]</span> <span class="g">DarkWizard</span> <span class="d">Lv.80 &middot; Rogue &middot; Moradon</span>
-<span class="b">[fluex]</span> HP <span class="g">2450/2450</span> &middot; MP <span class="g">1820/1820</span>
-<span class="d">────────────────────────────────────</span>
-<span class="g">&gt;</span> Oto Avla: <span class="g">AKTIF</span>
-<span class="g">&gt;</span> HP Pot: <span class="y">&lt;50%</span> slot 1
-<span class="g">&gt;</span> Loot: <span class="g">AKTIF</span>
-<span class="d">────────────────────────────────────</span>
-<span class="b">[*]</span> Hedef <span class="d">#18442</span> seçildi, saldırı başladı
-<span class="y">[!]</span> HP Pot basıldı <span class="d">(HP 980/2450)</span>
-<span class="g">[+]</span> Loot: <span class="g">+12,500 Noah</span>
-<span class="b">[*]</span> Hedef <span class="d">#18443</span> seçildi, saldırı başladı
-        </div>
+<div class="wrap">
+  <div class="facts rv">
+    <div class="fact"><b>v2640</b><span>USKO client uyumu</span></div>
+    <div class="fact"><b>9 sekme</b><span>her şey ayarlanabilir</span></div>
+    <div class="fact"><b>Tek pencere</b><span>kurulumsuz, sade arayüz</span></div>
+    <div class="fact"><b>HWID</b><span>lisans anahtarı + doğrulama</span></div>
+  </div>
+</div>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Özellikler</div>
+      <h2>Avlanmanın tamamı, tek yerden</h2>
+      <p class="sec-sub">Sadece mob kesmekle kalmaz: çanta dolunca satar, pot biter alır, ölürsen kalkar, bir şey ters giderse seni uyarır.</p>
+    </div>
+    <div class="grid">
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div>
+        <h3>Akıllı hedef seçimi</h3>
+        <p>İsme göre, otomatik ya da en yakın mob. Hedef listesi, saldırı mesafesi ve hızı ayarlanır. Field boss'lar da listeye girer.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8z"/></svg></div>
+        <h3>İki saldırı modu</h3>
+        <p>Legal: oyunun kendi saldırı yöntemi, W/S combo desteğiyle. İllegal: paket tabanlı, daha hızlı. İstediğini seç, geçişi menüden yap.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l8 4 8-4v14l-8-4z"/></svg></div>
+        <h3>Skill sırası</h3>
+        <p>Skill'ler oyundan okunur ve sınıfa göre gruplanır: saldırı, buff, okçu skilleri. Saldırı sırasını, açılış skilini ve bekleme sürelerini sen belirlersin.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg></div>
+        <h3>HP / MP potion</h3>
+        <p>Yüzde eşiğini yaz, potion otomatik içilsin. Pot slotunu otomatik bulur, son adedi bile harcayabilir.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg></div>
+        <h3>Oto tedarik turu</h3>
+        <p>Pot biterse ya da çanta dolarsa şehre gider: pot alır, eşyaları satar, depoya koyar, avlanma noktasına geri döner.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Rota kaydı</h3>
+        <p>Yürüdüğün yolu kaydet, bot aynısını izlesin. Koordinata git, rotayla git, ölünce slota dön.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Koruma ve alarm</h3>
+        <p>Ölünce kalkar, farklı bölgeye ışınlanırsan durur, PM veya GM mesajında alarm çalar. Alarm ve bildirim ayarları senin elinde.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Durdurma koşulları</h3>
+        <p>Hedef altın, level, saat ya da süre dolunca; pot bitince; çanta dolunca bot kendiliğinden durur, istersen Town atar.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+        <h3>Seans geçmişi</h3>
+        <p>Her seansın süresi, kesilen mob, kazanılan altın ve exp saatlik verimiyle kaydedilir. Hangi ayarın daha iyi olduğunu rakamla gör.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="wrap">
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-num">24/7</div>
-      <div class="stat-label">Kesintisiz çalışıyor</div>
+<section class="show" id="arayuz">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Arayüz</div>
+      <h2>Karmaşık değil, düzenli</h2>
+      <p class="sec-sub">Her şey sekmelerde, mantıklı gruplarda. Sol panelde canlı durum ve istatistik, sağda ayarlar. Gerçek ekran görüntüleri:</p>
     </div>
-    <div class="stat">
-      <div class="stat-num">&lt;1s</div>
-      <div class="stat-label">Hedef seçim süresi</div>
+    <div class="tabs rv" role="tablist" aria-label="Arayüz sekmeleri">
+      <button class="tab" role="tab" aria-selected="true" data-p="0">Genel</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="1">Bot</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="2">Tedarik</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="3">Kontrol</button>
     </div>
-    <div class="stat">
-      <div class="stat-num">500ms</div>
-      <div class="stat-label">Potion tepki süresi</div>
+    <div class="show-grid rv">
+      <div>
+        <div class="panel" data-p="0">
+          <h3>Genel</h3>
+          <p>Avlanmanın temeli ve geçmiş seansların özeti.</p>
+          <ul class="ticks">
+            <li>HP / MP potion eşiği ve slot seçimi</li>
+            <li>Başka oyuncuyu takip modu</li>
+            <li>Koordinata git, rotalı git</li>
+            <li>Geçmiş seanslar: mob, altın, exp / saat</li>
+          </ul>
+        </div>
+        <div class="panel" data-p="1" hidden>
+          <h3>Bot</h3>
+          <p>Neyi, nasıl vuracağını belirlediğin yer.</p>
+          <ul class="ticks">
+            <li>İsme göre, otomatik ya da en yakın mob</li>
+            <li>Hedef listesi ve çevredeki moblar</li>
+            <li>Saldırı mesafesi ve hızı</li>
+            <li>Legal ve illegal saldırı seçenekleri</li>
+          </ul>
+        </div>
+        <div class="panel" data-p="2" hidden>
+          <h3>Tedarik</h3>
+          <p>Şehir turunu tek seferde tanımla.</p>
+          <ul class="ticks">
+            <li>Satıcıdan alınacak pot ve eşyalar</li>
+            <li>Satılacak, depoya gidecek eşya listeleri</li>
+            <li>Çanta dolunca ya da pot bitince otomatik tur</li>
+            <li>Tura çıkış ve dönüş rotası</li>
+          </ul>
+        </div>
+        <div class="panel" data-p="3" hidden>
+          <h3>Kontrol</h3>
+          <p>Bot ne zaman durmalı, ölürsen ne yapmalı?</p>
+          <ul class="ticks">
+            <li>Ölünce otomatik kalk, slota dön</li>
+            <li>Altın, level, saat ve süre ile durdurma</li>
+            <li>PM / GM alarmı, kutu gelmezse alarm</li>
+            <li>Farklı bölgeye ışınlanırsan dur</li>
+          </ul>
+        </div>
+      </div>
+      <div class="shot-sm"><img id="shotImg" src="assets/bot-genel.png" alt="FlueX Genel sekmesi" width="1050" height="620" loading="lazy"></div>
     </div>
-    <div class="stat">
-      <div class="stat-num">v2640</div>
-      <div class="stat-label">Son USKO uyumu</div>
+  </div>
+</section>
+
+<section id="baslangic">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Başlangıç</div>
+      <h2>Dört adımda avda</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Lisansını al</h3><p>Aşağıdan paketini seç, Discord'da ödemeyi tamamla ve HWID'ini gönder. Anahtarın kısa sürede iletilir.</p></div>
+      <div class="step rv"><h3>İndir ve çalıştır</h3><p>FlueX'i indir, çalıştır, lisans anahtarını gir. Ek kurulum gerekmez.</p></div>
+      <div class="step rv"><h3>Oyuna bağlan</h3><p>Oyunda karaktere gir, "Oyuna Bağlan" de. Skill'ler ve çanta oyundan otomatik okunur.</p></div>
+      <div class="step rv"><h3>Başlat</h3><p>Hedefi, potionu ve rotayı ayarla, F11 ile başlat. Gerisini bot halleder.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fiyat">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Fiyatlandırma</div>
+      <h2>Basit, şeffaf fiyat</h2>
+      <p class="sec-sub">Tüm paketlerde tüm özellikler açık. Uzun pakette birim fiyat düşer.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Günlük</h3>
+        <div class="price">25 <small>TL</small></div>
+        <div class="per">1 günlük erişim</div>
+        <ul><li>Tüm özellikler</li><li>Denemek için ideal</li></ul>
+        <a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener" class="btn btn-ghost">Satın Al</a>
+      </div>
+      <div class="plan rv">
+        <h3>Haftalık</h3>
+        <div class="price">125 <small>TL</small></div>
+        <div class="per">7 günlük erişim</div>
+        <ul><li>Tüm özellikler</li><li>Discord destek</li><li>%28 tasarruf</li></ul>
+        <a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener" class="btn btn-ghost">Satın Al</a>
+      </div>
+      <div class="plan rv">
+        <h3>15 Günlük</h3>
+        <div class="price">220 <small>TL</small></div>
+        <div class="per">15 günlük erişim</div>
+        <ul><li>Tüm özellikler</li><li>Öncelikli destek</li><li>%41 tasarruf</li></ul>
+        <a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener" class="btn btn-ghost">Satın Al</a>
+      </div>
+      <div class="plan pop rv">
+        <span class="tag">En avantajlı</span>
+        <h3>Aylık</h3>
+        <div class="price">350 <small>TL</small></div>
+        <div class="per">30 günlük erişim</div>
+        <ul><li>Tüm özellikler</li><li>Öncelikli destek</li><li>Yeni özelliklere erken erişim</li><li>%53 tasarruf</li></ul>
+        <a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener" class="btn btn-fill">Satın Al</a>
+      </div>
+    </div>
+    <p class="pay rv"><b>Ödeme:</b> Kripto (USDT, BTC) ve Papara / EFT. Satın alma Discord sunucusundaki satın alma kanalından yapılır.</p>
+  </div>
+</section>
+
+<section id="notlar">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Güncelleme notları</div>
+      <h2>Sürekli gelişiyor</h2>
+    </div>
+    <div class="log">
+      <div class="entry rv">
+        <div class="meta"><span class="ver">v1.1.0</span><span class="date">19 Aralık 2026</span></div>
+        <ul>
+          <li>Oto tedarik turu: pot alma, satış ve depo bir arada</li>
+          <li>Rota kaydı ve tedarik yolunda takılan noktayı atlama</li>
+          <li>Legal ve illegal saldırı modları</li>
+          <li>Seans geçmişi: mob, altın ve exp / saat</li>
+          <li>Field boss'lar hedef listesine eklenebiliyor</li>
+          <li>Altın altına düşünce durdurma, saat ve süre ile durdurma</li>
+          <li>Yeni FlueX arayüzü ve logosu</li>
+          <li>Lisans doğrulama ve otomatik güncelleme</li>
+        </ul>
+      </div>
+      <div class="entry rv">
+        <div class="meta"><span class="ver">v1.0.0</span><span class="date">15 Aralık 2026</span></div>
+        <ul>
+          <li>İlk sürüm</li>
+          <li>Otomatik avlanma ve hedef seçimi</li>
+          <li>HP / MP potion otomasyonu</li>
+          <li>Otomatik loot toplama</li>
+          <li>USKO v2640 uyumu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">SSS</div>
+      <h2>Sık sorulan sorular</h2>
+    </div>
+    <div class="faq">
+      <div class="q rv"><button aria-expanded="false"><span>Ban riski var mı?</span><i class="pl"></i></button><div class="a"><div><p>Evet, her bot gibi risk vardır ve garanti vermiyoruz. Legal saldırı modu oyunun kendi saldırı yöntemini kullanır, ama bu ban olmayacağın anlamına gelmez. Önce yan hesapta denemeni, gerçek hesapta dikkatli ve makul sürelerle kullanmanı öneririz.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false"><span>Hangi sunucularla çalışıyor?</span><i class="pl"></i></button><div class="a"><div><p>Resmi USKO (NTTGame) client v2640 ile uyumlu. Private server'larda çalışması hedeflenmemiştir.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false"><span>Oyun güncellenirse ne olur?</span><i class="pl"></i></button><div class="a"><div><p>FlueX gerekli adresleri imza taramasıyla kendisi bulmaya çalışır. Büyük bir güncellemede bizim tarafta da güncelleme gerekebilir. Duyurular Discord'da yapılır ve güncelleme uygulama içinden gelir.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false"><span>Kaç bilgisayarda kullanabilirim?</span><i class="pl"></i></button><div class="a"><div><p>Her lisans tek bir bilgisayara (HWID) bağlıdır. Bilgisayar değişirse ayda bir kez ücretsiz HWID sıfırlama hakkın var. Birden fazla bilgisayar için ek lisans gerekir.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false"><span>Ödeme yöntemleri neler?</span><i class="pl"></i></button><div class="a"><div><p>Kripto (USDT, BTC) ve Papara / EFT kabul ediyoruz. Ödeme ve HWID bilgisi Discord sunucumuzdaki satın alma kanalından iletilir. Sadece orada alışveriş yap: DM'den satış yapan kimseye güvenme.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false"><span>İade var mı?</span><i class="pl"></i></button><div class="a"><div><p>Dijital ürün olduğu için iade yapılmaz. Emin olmak için önce günlük paketle deneyebilir, sorularını Discord'da sorabilirsin.</p></div></div></div>
+      <div class="q rv"><button aria-expanded="false"><span>Antivirüs uyarı veriyor, ne yapmalıyım?</span><i class="pl"></i></button><div class="a"><div><p>Oyun belleğiyle çalışan yazılımlar antivirüsler tarafından şüpheli görülebilir. FlueX klasörünü antivirüs istisnalarına eklemen yeterli olur.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <h2>Avlanmaya başla</h2>
+      <p>Kurup çalıştırmak dakikalar sürer. Takıldığın yerde Discord'da yardım ederiz.</p>
+      <div class="hero-btns">
+        <a href="#fiyat" class="btn btn-fill">Paketini Seç</a>
+        <a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener" class="btn btn-ghost">Discord'a Katıl</a>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- FEATURES -->
-<section class="features" id="features">
-  <div class="wrap">
-    <div class="section-label">Özellikler</div>
-    <h2 class="section-title">Tek tuşluk avlanma, gerisi FlueX'te</h2>
-    <div class="feat-grid">
-
-      <div class="feat fade-in">
-        <div class="feat-icon blue">&#9876;</div>
-        <h3>Otomatik Avlanma</h3>
-        <p>Z ile en yakın mobu seç, R ile saldırı. Mob ölünce sonrakine geç. Döngüsünü ayarla, karışma.</p>
-      </div>
-
-      <div class="feat fade-in">
-        <div class="feat-icon green">&#10084;</div>
-        <h3>HP / MP Potion</h3>
-        <p>Yüzde eşiğini belirle, HP veya MP o seviyeye düştüğünde otomatik potion bas. Slot seçimi sende.</p>
-      </div>
-
-      <div class="feat fade-in">
-        <div class="feat-icon amber">&#9733;</div>
-        <h3>Otomatik Loot</h3>
-        <p>Mob düştükten sonra yere düşen itemleri otomatik topla. Noah kasarken ellerin boş kalsın.</p>
-      </div>
-
-      <div class="feat fade-in">
-        <div class="feat-icon blue">&#128269;</div>
-        <h3>Akıllı Adres Tarama</h3>
-        <p>Client güncellense bile karakter verilerini imza taramasıyla bulur. Patch sonrası sıfır işlem.</p>
-      </div>
-
-      <div class="feat fade-in">
-        <div class="feat-icon green">&#128737;</div>
-        <h3>Güvenli Başlangıç</h3>
-        <p>XIGNCODE3 yüklenmeden önce enjeksiyon. Launcher hook ile temiz, stabil başlangıç.</p>
-      </div>
-
-      <div class="feat fade-in">
-        <div class="feat-icon amber">&#127468;&#127463;</div>
-        <h3>Türkçe Her Şey</h3>
-        <p>Arayüz, loglar, hata mesajları, ayarlar: tamamen Türkçe. İngilizce karıştırmak yok.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SERVER STATUS -->
-<section class="server-status" id="status">
-  <div class="wrap">
-    <div class="section-label">Sunucu Durumları</div>
-    <h2 class="section-title">Anlık sistem durumu</h2>
-    <div class="status-grid">
-      <div class="status-card">
-        <div class="status-dot online"></div>
-        <div class="status-info">
-          <h4>Lisans Sunucusu</h4>
-          <p>Çalışıyor &middot; Gecikme: &lt;50ms</p>
-        </div>
-      </div>
-      <div class="status-card">
-        <div class="status-dot online"></div>
-        <div class="status-info">
-          <h4>Güncelleme Sunucusu</h4>
-          <p>Çalışıyor &middot; v1.1.0</p>
-        </div>
-      </div>
-      <div class="status-card">
-        <div class="status-dot online"></div>
-        <div class="status-info">
-          <h4>USKO Uyumluluk</h4>
-          <p>Aktif &middot; Son patch destekleniyor</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DOWNLOAD + FEATURES STRIP -->
-<section class="dl-strip" id="download">
-  <div class="wrap">
-    <div class="dl-box">
-      <div class="dl-left">
-        <h3>FlueX v1.1.0</h3>
-        <p>Tek dosya, kurulum gerektirmez. İndir, çalıştır, avlan.</p>
-        <div class="dl-tags">
-          <span class="dl-tag">Oto Avlanma</span>
-          <span class="dl-tag">HP/MP Potion</span>
-          <span class="dl-tag">Oto Loot</span>
-          <span class="dl-tag">Akıllı Tarama</span>
-          <span class="dl-tag">Anti-Crack</span>
-          <span class="dl-tag">Türkçe</span>
-        </div>
-      </div>
-      <div class="dl-right">
-        <a href="https://discord.gg/pvFv2dhaNd" target="_blank" class="btn btn-fill">Discord'dan İndir</a>
-        <span class="dl-ver">Windows 10/11 &middot; 129 MB &middot; .NET dahil</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CHANGELOG -->
-<section class="changelog" id="changelog">
-  <div class="wrap">
-    <div class="section-label">Güncelleme Notları</div>
-    <h2 class="section-title">Son değişiklikler</h2>
-    <div class="changelog-list">
-
-      <div class="changelog-entry">
-        <div class="changelog-date">19 Aralık 2026</div>
-        <div class="changelog-ver">v1.1.0</div>
-        <ul class="changelog-items">
-          <li>Anti-crack korumaları eklendi</li>
-          <li>String şifreleme (AES-256)</li>
-          <li>Çoklu lisans kontrol noktaları</li>
-          <li>Otomatik güncelleme sistemi</li>
-          <li>Performans iyileştirmeleri</li>
-        </ul>
-      </div>
-
-      <div class="changelog-entry">
-        <div class="changelog-date">15 Aralık 2026</div>
-        <div class="changelog-ver">v1.0.0</div>
-        <ul class="changelog-items">
-          <li>İlk sürüm yayınlandı</li>
-          <li>Otomatik avlanma sistemi</li>
-          <li>HP / MP potion otomasyonu</li>
-          <li>Otomatik loot toplama</li>
-          <li>Lisans sistemi entegrasyonu</li>
-          <li>USKO uyumluluk</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- DETAILED FEATURES -->
-<section class="detail-features" id="detail-features">
-  <div class="wrap">
-    <div class="section-label">Detaylı Özellikler</div>
-    <h2 class="section-title">Her özellik, derinlemesine</h2>
-    <div class="detail-grid">
-
-      <div class="detail-card">
-        <h3><span class="icon">&#9876;</span> Otomatik Avlanma</h3>
-        <p>FlueX, oyundaki en yakın hedefi otomatik olarak seçer ve saldırı başlatır. Hedef öldüğünde bir sonraki hedefe geçer.</p>
-        <ul>
-          <li>Z tuşu ile en yakın mob seçimi</li>
-          <li>R tuşu ile otomatik saldırı</li>
-          <li>Mob ölünce sonraki hedefe geçiş</li>
-          <li>Saldırı döngüsü ayarlanabilir</li>
-          <li>Paket bazlı saldırı desteği</li>
-          <li>Ölüm algılama ve alarm sistemi</li>
-        </ul>
-      </div>
-
-      <div class="detail-card">
-        <h3><span class="icon">&#10084;</span> HP / MP Potion</h3>
-        <p>Can veya mana belirli bir yüzdenin altına düştüğünde otomatik olarak potion kullanır. Slot ve eşik değeri tamamen ayarlanabilir.</p>
-        <ul>
-          <li>HP eşik değeri ayarlanabilir (%)</li>
-          <li>MP eşik değeri ayarlanabilir (%)</li>
-          <li>Potion slotu seçimi (1-8)</li>
-          <li>Tepki süresi: 500ms</li>
-          <li>Kullanım sayacı ve istatistik</li>
-        </ul>
-      </div>
-
-      <div class="detail-card">
-        <h3><span class="icon">&#9733;</span> Otomatik Loot</h3>
-        <p>Mob öldükten sonra yere düşen itemleri otomatik olarak toplar. Noah ve item kasarken müdahale gerektirmez.</p>
-        <ul>
-          <li>Mob öldükten sonra otomatik toplama</li>
-          <li>Bekleme süresi ayarlanabilir</li>
-          <li>Toplanan item sayacı</li>
-          <li>Noah kazanç takibi</li>
-        </ul>
-      </div>
-
-      <div class="detail-card">
-        <h3><span class="icon">&#128269;</span> Akıllı Adres Tarama</h3>
-        <p>Oyun güncellendiğinde bellek adreslerini imza taramasıyla otomatik bulur. Patch sonrası manuel işlem gerekmez.</p>
-        <ul>
-          <li>İmza bazlı bellek tarama</li>
-          <li>Oyun güncellemelerinde otomatik uyum</li>
-          <li>Karakter verileri anlık okunur</li>
-          <li>Sıfır yapılandırma gereksinimi</li>
-        </ul>
-      </div>
-
-      <div class="detail-card">
-        <h3><span class="icon">&#128737;</span> Güvenli Başlangıç</h3>
-        <p>XIGNCODE3 anti-cheat yüklenmeden önce enjeksiyon gerçekleşir. Launcher hook ile temiz ve stabil bir başlangıç sağlanır.</p>
-        <ul>
-          <li>XIGNCODE3 öncesi enjeksiyon</li>
-          <li>Launcher hook sistemi</li>
-          <li>Stabil DLL enjeksiyonu</li>
-          <li>Otomatik bridge bağlantısı</li>
-        </ul>
-      </div>
-
-      <div class="detail-card">
-        <h3><span class="icon">&#128736;</span> Koruma Sistemi</h3>
-        <p>FlueX, anti-debug, anti-tamper ve string şifreleme ile korunur. Lisans doğrulaması çalışma sırasında periyodik olarak yapılır.</p>
-        <ul>
-          <li>Anti-debug koruması</li>
-          <li>Dosya bütünlük kontrolü (SHA256)</li>
-          <li>AES-256 string şifreleme</li>
-          <li>Periyodik lisans doğrulama</li>
-          <li>Otomatik güncelleme</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- HOW -->
-<section class="how" id="how">
-  <div class="wrap">
-    <div class="section-label">Kurulum</div>
-    <h2 class="section-title">3 adım, 2 dakika</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>İndir</h3>
-        <p>ZIP'i indir, istediğin klasöre çıkart. Kurulum yok.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>Launcher Aç</h3>
-        <p>FlueX Launcher ile oyunu başlat. DLL otomatik enjekte olur.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Bağlan, Avlan</h3>
-        <p>Controller'da "Bağlan"a tıkla, ayarları yap, "Oto Avla"ya bas.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-  <div class="wrap">
-    <div class="section-label">Fiyatlandırma</div>
-    <h2 class="section-title">Basit, şeffaf fiyat</h2>
-    <div class="price-grid four">
-
-      <div class="price-card">
-        <div class="price-name">Günlük</div>
-        <div class="price-amount">25 <small>TL</small></div>
-        <div class="price-period">1 günlük erişim</div>
-        <ul class="price-list">
-          <li>Tüm özellikler</li>
-          <li>Test amaçlı ideal</li>
-        </ul>
-        <a href="#" class="price-btn outline">Satın Al</a>
-      </div>
-
-      <div class="price-card">
-        <div class="price-name">Haftalık</div>
-        <div class="price-amount">125 <small>TL</small></div>
-        <div class="price-period">7 günlük erişim</div>
-        <ul class="price-list">
-          <li>Tüm özellikler</li>
-          <li>Discord destek</li>
-          <li>%28 tasarruf</li>
-        </ul>
-        <a href="#" class="price-btn outline">Satın Al</a>
-      </div>
-
-      <div class="price-card">
-        <div class="price-name">15 Günlük</div>
-        <div class="price-amount">220 <small>TL</small></div>
-        <div class="price-period">15 günlük erişim</div>
-        <ul class="price-list">
-          <li>Tüm özellikler</li>
-          <li>Öncelikli destek</li>
-          <li>%41 tasarruf</li>
-        </ul>
-        <a href="#" class="price-btn solid">Satın Al</a>
-      </div>
-
-      <div class="price-card pop">
-        <div class="price-name">Aylık</div>
-        <div class="price-amount">350 <small>TL</small></div>
-        <div class="price-period">30 günlük erişim</div>
-        <ul class="price-list">
-          <li>Tüm özellikler</li>
-          <li>Öncelikli destek</li>
-          <li>Erken erişim</li>
-          <li>%53 tasarruf</li>
-        </ul>
-        <a href="#" class="price-btn solid">Satın Al</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="section-label">SSS</div>
-    <h2 class="section-title">Sık sorulan sorular</h2>
-    <div class="faq-list">
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Ban riski var mı?</span><span class="arrow">+</span></button>
-        <div class="faq-a">FlueX, XIGNCODE3 yüklenmeden önce enjekte edilir ve oyunun kendi dahili fonksiyonlarını kullanır. Risk tamamen sıfır değildir ama minimize edilmiştir. Yan hesapla denemenizi öneririz.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Hangi sunucularla uyumlu?</span><span class="arrow">+</span></button>
-        <div class="faq-a">USKO (NTTGame) sunucularıyla tam uyumlu. Client güncellendikçe imza taramasıyla gerekli adresler otomatik bulunur.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Oyun güncellendikten sonra çalışıyor mu?</span><span class="arrow">+</span></button>
-        <div class="faq-a">Evet. Bot, bellek tarama ve imza eşleştirme ile gerekli adresleri kendisi bulur. Büyük güncellemelerde kısa bir bekleme olabilir.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Ödeme yöntemleri neler?</span><span class="arrow">+</span></button>
-        <div class="faq-a">Kripto (USDT, BTC) ve Papara/EFT ile ödeme kabul ediyoruz. Discord üzerinden iletişime geçebilirsin.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span>Kaç hesapta kullanabilirim?</span><span class="arrow">+</span></button>
-        <div class="faq-a">Her lisans tek bir HWID'ye bağlıdır. Birden fazla bilgisayar için ek lisans gerekir.</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="wrap">
-    <h2>Avlanmaya başla</h2>
-    <p>Kurup çalıştırmak 2 dakika. Soru varsa Discord'da yardım ederiz.</p>
-    <a href="#pricing" class="btn btn-fill">Hemen Al</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
   <div class="wrap">
-    <p>FlueX &copy; 2024-2026</p>
-    <ul class="foot-links">
-      <li><a href="https://discord.gg/pvFv2dhaNd" target="_blank">Discord</a></li>
-      <li><a href="https://discord.gg/pvFv2dhaNd" target="_blank">Destek</a></li>
-      <li><a href="#">Kullanım Şartları</a></li>
+    <img src="assets/logo.png" alt="FlueX" width="88" height="22" loading="lazy">
+    <ul>
+      <li><a href="https://discord.gg/pvFv2dhaNd" target="_blank" rel="noopener">Discord</a></li>
+      <li><a href="#sss">SSS</a></li>
+      <li><a href="#fiyat">Fiyat</a></li>
     </ul>
+    <span>&copy; 2026 FlueX</span>
+    <p class="disc">FlueX bağımsız bir yazılımdır; Knight Online ve USKO, ilgili hak sahiplerinin markalarıdır ve bu sitenin bunlarla bir bağlantısı yoktur. Botun kullanımı oyunun kurallarına aykırı olabilir; kullanımdan doğan her risk kullanıcıya aittir.</p>
   </div>
 </footer>
 
 <script>
-document.querySelectorAll('.faq-q').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const a = btn.nextElementSibling;
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', !open);
-    a.classList.toggle('open');
+(function () {
+  // mobile menu
+  var btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  btn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
   });
-});
-</script>
+  links.addEventListener('click', function (e) { if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
 
+  // faq
+  document.querySelectorAll('.q button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.q button').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
+      b.setAttribute('aria-expanded', String(!open));
+    });
+  });
+
+  // interface tabs
+  var shots = ['assets/bot-genel.png', 'assets/bot-bot.png', 'assets/bot-tedarik.png', 'assets/bot-kontrol.png'];
+  var names = ['Genel', 'Bot', 'Tedarik', 'Kontrol'];
+  var tabs = document.querySelectorAll('.tab'), panels = document.querySelectorAll('.panel'), img = document.getElementById('shotImg');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var i = +t.dataset.p;
+      tabs.forEach(function (o) { o.setAttribute('aria-selected', o === t); });
+      panels.forEach(function (p) { p.hidden = (+p.dataset.p !== i); });
+      img.src = shots[i]; img.alt = 'FlueX ' + names[i] + ' sekmesi';
+    });
+  });
+
+  // reveal on scroll
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 60 + 'ms'; io.observe(e); });
+})();
+</script>
 </body>
 </html>
