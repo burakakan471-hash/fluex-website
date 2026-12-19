@@ -117,6 +117,10 @@ h2 { font:700 clamp(28px,4vw,42px)/1.15 var(--head); letter-spacing:-.02em; max-
 .shot-sm { border-radius:12px; border:1px solid var(--line-2); overflow:hidden; box-shadow:0 30px 70px -30px rgba(59,130,246,.3); background:var(--bg); }
 .shot-sm img { width:100%; height:auto; }
 
+.tour { max-width:860px; margin:0 auto 56px; border-radius:14px; border:1px solid var(--line-2); overflow:hidden; background:var(--bg); box-shadow:0 30px 80px -30px rgba(59,130,246,.4); }
+.tour img { width:100%; height:auto; }
+.tour-cap { text-align:center; font-size:13px; color:var(--dim); margin:-40px 0 48px; }
+
 /* ── steps ── */
 .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:s; }
 .step { position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; counter-increment:s; }
@@ -334,6 +338,8 @@ footer a:hover { color:var(--text); }
       <h2>Karmaşık değil, düzenli</h2>
       <p class="sec-sub">Her şey sekmelerde, mantıklı gruplarda. Sol panelde canlı durum ve istatistik, sağda ayarlar. Gerçek ekran görüntüleri:</p>
     </div>
+    <div class="tour rv"><img src="assets/fluex-tanitim.gif" alt="FlueX arayüz turu: genel, bot, item, diğer, kontrol ve koruma sekmeleri" width="900" height="562" loading="lazy"></div>
+    <p class="tour-cap">30 saniyeden kısa arayüz turu</p>
     <div class="tabs rv" role="tablist" aria-label="Arayüz sekmeleri">
       <button class="tab" role="tab" aria-selected="true" data-p="0">Genel</button>
       <button class="tab" role="tab" aria-selected="false" data-p="1">Bot</button>
