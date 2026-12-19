@@ -339,6 +339,10 @@ body {
   max-width: 680px;
   margin: 0 auto;
 }
+.price-grid.four {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 960px;
+}
 .price-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -500,10 +504,13 @@ footer p { font-size: 13px; color: var(--text-dim); }
   .feat-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; gap: 40px; }
   .steps::before { display: none; }
-  .price-grid { grid-template-columns: 1fr; max-width: 360px; }
+  .price-grid, .price-grid.four { grid-template-columns: 1fr; max-width: 360px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .hero { padding: 64px 0 48px; }
   footer .wrap { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 960px) and (min-width: 769px) {
+  .price-grid.four { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
   .stats { grid-template-columns: 1fr; }
@@ -664,30 +671,52 @@ footer p { font-size: 13px; color: var(--text-dim); }
   <div class="wrap">
     <div class="section-label">Fiyatlandırma</div>
     <h2 class="section-title">Basit, şeffaf fiyat</h2>
-    <div class="price-grid">
+    <div class="price-grid four">
 
       <div class="price-card">
-        <div class="price-name">Haftalık</div>
-        <div class="price-amount">$5 <small>USD</small></div>
-        <div class="price-period">7 günlük tam erişim</div>
+        <div class="price-name">Günlük</div>
+        <div class="price-amount">25 <small>TL</small></div>
+        <div class="price-period">1 günlük erişim</div>
         <ul class="price-list">
-          <li>Oto avlanma</li>
-          <li>HP / MP potion</li>
-          <li>Oto loot</li>
-          <li>Discord destek</li>
+          <li>Tüm özellikler</li>
+          <li>Test amaçlı ideal</li>
         </ul>
         <a href="#" class="price-btn outline">Satın Al</a>
       </div>
 
+      <div class="price-card">
+        <div class="price-name">Haftalık</div>
+        <div class="price-amount">125 <small>TL</small></div>
+        <div class="price-period">7 günlük erişim</div>
+        <ul class="price-list">
+          <li>Tüm özellikler</li>
+          <li>Discord destek</li>
+          <li>%28 tasarruf</li>
+        </ul>
+        <a href="#" class="price-btn outline">Satın Al</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">15 Günlük</div>
+        <div class="price-amount">220 <small>TL</small></div>
+        <div class="price-period">15 günlük erişim</div>
+        <ul class="price-list">
+          <li>Tüm özellikler</li>
+          <li>Öncelikli destek</li>
+          <li>%41 tasarruf</li>
+        </ul>
+        <a href="#" class="price-btn solid">Satın Al</a>
+      </div>
+
       <div class="price-card pop">
         <div class="price-name">Aylık</div>
-        <div class="price-amount">$15 <small>USD</small></div>
-        <div class="price-period">30 günlük tam erişim</div>
+        <div class="price-amount">350 <small>TL</small></div>
+        <div class="price-period">30 günlük erişim</div>
         <ul class="price-list">
-          <li>Tüm haftalık özellikler</li>
+          <li>Tüm özellikler</li>
           <li>Öncelikli destek</li>
-          <li>Yeni özellik erken erişim</li>
-          <li>%25 tasarruf</li>
+          <li>Erken erişim</li>
+          <li>%53 tasarruf</li>
         </ul>
         <a href="#" class="price-btn solid">Satın Al</a>
       </div>
